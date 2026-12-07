@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P06-N-DEF" targetNamespace="urn:ifes:sgmp:negocio" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="P06-N-COL">
+    <bpmn:participant id="P06-N-POOL-I" name="Integra Manutenção Predial" processRef="P06-N-PROC" />
+    <bpmn:participant id="P06-N-POOL-C" name="Cliente (RC)" />
+    <bpmn:messageFlow id="P06-N-MF01" name="M15-P" sourceRef="P06-N-A04" targetRef="P06-N-POOL-C" />
+    <bpmn:messageFlow id="P06-N-MF02" name="M16" sourceRef="P06-N-POOL-C" targetRef="P06-N-A04" />
+    <bpmn:messageFlow id="P06-N-MF03" name="M15-C" sourceRef="P06-N-XCOM" targetRef="P06-N-POOL-C" />
+    <bpmn:messageFlow id="P06-N-MF04" name="M15-F" sourceRef="P06-N-A11" targetRef="P06-N-POOL-C" />
+  </bpmn:collaboration>
+  <bpmn:process id="P06-N-PROC" name="P06 — Validação e encerramento de atendimentos (nível de negócio)" isExecutable="false">
+    <bpmn:laneSet id="P06-N-LS">
+      <bpmn:lane id="P06-N-L-SI" name="SGMP (SI)">
+        <bpmn:flowNodeRef>P06-N-T1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-GME</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-E03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-C2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-E05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-C3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-E05b</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P06-N-L-CO" name="Coordenador (CO)">
+        <bpmn:flowNodeRef>P06-N-E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-C1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-GMV</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-AV04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-GMC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-D06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-C4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-A03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-E04</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P06-N-L-AD" name="Apoio administrativo (AD)">
+        <bpmn:flowNodeRef>P06-N-A04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-T5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06-N-XCOM</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P06-N-E01" name="Relatório, proposta de cancelamento ou retomada">
+      <bpmn:documentation>P06-E01</bpmn:documentation>
+      <bpmn:outgoing>P06-N-F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="P06-N-A01" name="Identificar modalidade">
+      <bpmn:documentation>P06-A01. Cancelamento ainda não apurado é suspenso e volta a P03.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F01</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P06-N-D01" name="Modalidade?">
+      <bpmn:documentation>P06-D01</bpmn:documentation>
+      <bpmn:incoming>P06-N-F02</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F03</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F04</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F05</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P06-N-T1" name="Manifestação">
+      <bpmn:incoming>P06-N-F04</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T1_ld" name="Manifestação" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="P06-N-A02" name="Emitir parecer técnico">
+      <bpmn:documentation>P06-A02. TE fornece evidência; não valida o próprio trabalho.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F03</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F06</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P06-N-D02" name="Parecer?">
+      <bpmn:documentation>P06-D02</bpmn:documentation>
+      <bpmn:incoming>P06-N-F06</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F07</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P06-N-T2" name="Retrabalho">
+      <bpmn:incoming>P06-N-F08</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T2_ld" name="Retrabalho" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="P06-N-D03" name="Origem?">
+      <bpmn:documentation>P06-D03</bpmn:documentation>
+      <bpmn:incoming>P06-N-F07</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F09</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P06-N-A04" name="Solicitar e aguardar confirmação do cliente (prazo)">
+      <bpmn:documentation>P06-A04, P06-E02. Versão vigente do relatório. Silêncio nunca é aceite.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F10</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="P06-N-C1" name="Manifestação">
+      <bpmn:outgoing>P06-N-F12</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P06-N-C1_ld" name="Manifestação" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="P06-N-GMV" name="">
+      <bpmn:incoming>P06-N-F11</bpmn:incoming>
+      <bpmn:incoming>P06-N-F12</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P06-N-AV04" name="Avaliar manifestação do cliente">
+      <bpmn:documentation>P06-X-AV04</bpmn:documentation>
+      <bpmn:incoming>P06-N-F13</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P06-N-D04" name="Manifestação?">
+      <bpmn:documentation>P06-D04</bpmn:documentation>
+      <bpmn:incoming>P06-N-F14</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F15</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F16</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F17</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P06-N-T3" name="Retrabalho">
+      <bpmn:incoming>P06-N-F16</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T3_ld" name="Retrabalho" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P06-N-T4" name="Pendência">
+      <bpmn:incoming>P06-N-F17</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T4_ld" name="Pendência" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P06-N-T5" name="Suspensão">
+      <bpmn:incoming>P06-N-F18</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T5_ld" name="Suspensão" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="P06-N-GMC" name="">
+      <bpmn:incoming>P06-N-F09</bpmn:incoming>
+      <bpmn:incoming>P06-N-F15</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P06-N-D05" name="Checagem final?">
+      <bpmn:documentation>P06-D05. Parecer vigente, relatório íntegro, sem impedimento e confirmação válida se corretiva.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F19</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F20</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F21</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F22</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P06-N-T6" name="Retrabalho">
+      <bpmn:incoming>P06-N-F21</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T6_ld" name="Retrabalho" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P06-N-T7" name="Pendência">
+      <bpmn:incoming>P06-N-F22</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T7_ld" name="Pendência" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P06-N-T8" name="Suspensão">
+      <bpmn:incoming>P06-N-F23</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T8_ld" name="Suspensão" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="P06-N-A07" name="Efetivar conclusão">
+      <bpmn:documentation>P06-A07</bpmn:documentation>
+      <bpmn:incoming>P06-N-F20</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F24</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="P06-N-A08" name="Validar estado residual e justificativa">
+      <bpmn:documentation>P06-A08</bpmn:documentation>
+      <bpmn:incoming>P06-N-F05</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F25</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="P06-N-XCOM" name="Comunicar proposta de cancelamento">
+      <bpmn:documentation>P06-X-COM</bpmn:documentation>
+      <bpmn:incoming>P06-N-F25</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F26</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="P06-N-D06" name="Cancelamento admissível?">
+      <bpmn:documentation>P06-D06. Não exige declaração de resolução pelo cliente.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F26</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F27</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F28</bpmn:outgoing>
+      <bpmn:outgoing>P06-N-F29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P06-N-T9" name="Suspensão">
+      <bpmn:incoming>P06-N-F29</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T9_ld" name="Suspensão" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P06-N-T10" name="Retrabalho">
+      <bpmn:incoming>P06-N-F28</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P06-N-T10_ld" name="Retrabalho" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="P06-N-A09" name="Efetivar cancelamento">
+      <bpmn:documentation>P06-A09. Cancelamento não equivale a reparo concluído.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F27</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F30</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P06-N-GME" name="">
+      <bpmn:incoming>P06-N-F24</bpmn:incoming>
+      <bpmn:incoming>P06-N-F30</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="P06-N-A11" name="Atualizar OS e histórico e comunicar desfecho">
+      <bpmn:documentation>P06-A11</bpmn:documentation>
+      <bpmn:incoming>P06-N-F31</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F32</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="P06-N-E03" name="OS concluída ou cancelada">
+      <bpmn:documentation>P06-E03</bpmn:documentation>
+      <bpmn:incoming>P06-N-F32</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="P06-N-C2" name="Pendência">
+      <bpmn:outgoing>P06-N-F33</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P06-N-C2_ld" name="Pendência" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="P06-N-A06" name="Registrar pendência de confirmação">
+      <bpmn:documentation>P06-A06. Comunica o cliente (M15-N).</bpmn:documentation>
+      <bpmn:incoming>P06-N-F33</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F34</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="P06-N-E05" name="Pendente de confirmação">
+      <bpmn:documentation>P06-E05. Encerra o episódio, não a OS.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F34</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="P06-N-C3" name="Suspensão">
+      <bpmn:outgoing>P06-N-F35</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P06-N-C3_ld" name="Suspensão" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="P06-N-A10" name="Registrar suspensão">
+      <bpmn:documentation>P06-A10. Retomar somente com condição válida.</bpmn:documentation>
+      <bpmn:incoming>P06-N-F35</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F36</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="P06-N-E05b" name="Episódio suspenso">
+      <bpmn:documentation>P06-E05</bpmn:documentation>
+      <bpmn:incoming>P06-N-F36</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="P06-N-C4" name="Retrabalho">
+      <bpmn:outgoing>P06-N-F37</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P06-N-C4_ld" name="Retrabalho" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="P06-N-A03" name="Registrar retrabalho">
+      <bpmn:documentation>P06-A03</bpmn:documentation>
+      <bpmn:incoming>P06-N-F37</bpmn:incoming>
+      <bpmn:outgoing>P06-N-F38</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="P06-N-E04" name="Retorno a P03 (mesma OS)">
+      <bpmn:documentation>P06-E04</bpmn:documentation>
+      <bpmn:incoming>P06-N-F38</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="P06-N-F01" sourceRef="P06-N-E01" targetRef="P06-N-A01" />
+    <bpmn:sequenceFlow id="P06-N-F02" sourceRef="P06-N-A01" targetRef="P06-N-D01" />
+    <bpmn:sequenceFlow id="P06-N-F03" name="Relatório" sourceRef="P06-N-D01" targetRef="P06-N-A02" />
+    <bpmn:sequenceFlow id="P06-N-F04" name="Manifestação vigente" sourceRef="P06-N-D01" targetRef="P06-N-T1" />
+    <bpmn:sequenceFlow id="P06-N-F05" name="Cancelamento apurado" sourceRef="P06-N-D01" targetRef="P06-N-A08" />
+    <bpmn:sequenceFlow id="P06-N-F06" sourceRef="P06-N-A02" targetRef="P06-N-D02" />
+    <bpmn:sequenceFlow id="P06-N-F07" name="Favorável" sourceRef="P06-N-D02" targetRef="P06-N-D03" />
+    <bpmn:sequenceFlow id="P06-N-F08" name="Desfavorável ou inconclusivo" sourceRef="P06-N-D02" targetRef="P06-N-T2" />
+    <bpmn:sequenceFlow id="P06-N-F09" name="Preventiva" sourceRef="P06-N-D03" targetRef="P06-N-GMC" />
+    <bpmn:sequenceFlow id="P06-N-F10" name="Corretiva" sourceRef="P06-N-D03" targetRef="P06-N-A04" />
+    <bpmn:sequenceFlow id="P06-N-F11" sourceRef="P06-N-A04" targetRef="P06-N-GMV" />
+    <bpmn:sequenceFlow id="P06-N-F12" sourceRef="P06-N-C1" targetRef="P06-N-GMV" />
+    <bpmn:sequenceFlow id="P06-N-F13" sourceRef="P06-N-GMV" targetRef="P06-N-AV04" />
+    <bpmn:sequenceFlow id="P06-N-F14" sourceRef="P06-N-AV04" targetRef="P06-N-D04" />
+    <bpmn:sequenceFlow id="P06-N-F15" name="Confirmação válida" sourceRef="P06-N-D04" targetRef="P06-N-GMC" />
+    <bpmn:sequenceFlow id="P06-N-F16" name="Discordância" sourceRef="P06-N-D04" targetRef="P06-N-T3" />
+    <bpmn:sequenceFlow id="P06-N-F17" name="Silêncio ou ambígua" sourceRef="P06-N-D04" targetRef="P06-N-T4" />
+    <bpmn:sequenceFlow id="P06-N-F18" name="Retirada" sourceRef="P06-N-D04" targetRef="P06-N-T5" />
+    <bpmn:sequenceFlow id="P06-N-F19" sourceRef="P06-N-GMC" targetRef="P06-N-D05" />
+    <bpmn:sequenceFlow id="P06-N-F20" name="Válida" sourceRef="P06-N-D05" targetRef="P06-N-A07" />
+    <bpmn:sequenceFlow id="P06-N-F21" name="Parecer inválido" sourceRef="P06-N-D05" targetRef="P06-N-T6" />
+    <bpmn:sequenceFlow id="P06-N-F22" name="Sem confirmação" sourceRef="P06-N-D05" targetRef="P06-N-T7" />
+    <bpmn:sequenceFlow id="P06-N-F23" name="Outro impedimento" sourceRef="P06-N-D05" targetRef="P06-N-T8" />
+    <bpmn:sequenceFlow id="P06-N-F24" sourceRef="P06-N-A07" targetRef="P06-N-GME" />
+    <bpmn:sequenceFlow id="P06-N-F25" sourceRef="P06-N-A08" targetRef="P06-N-XCOM" />
+    <bpmn:sequenceFlow id="P06-N-F26" sourceRef="P06-N-XCOM" targetRef="P06-N-D06" />
+    <bpmn:sequenceFlow id="P06-N-F27" name="Adequado" sourceRef="P06-N-D06" targetRef="P06-N-A09" />
+    <bpmn:sequenceFlow id="P06-N-F28" name="Inseguro" sourceRef="P06-N-D06" targetRef="P06-N-T10" />
+    <bpmn:sequenceFlow id="P06-N-F29" name="Outro" sourceRef="P06-N-D06" targetRef="P06-N-T9" />
+    <bpmn:sequenceFlow id="P06-N-F30" sourceRef="P06-N-A09" targetRef="P06-N-GME" />
+    <bpmn:sequenceFlow id="P06-N-F31" sourceRef="P06-N-GME" targetRef="P06-N-A11" />
+    <bpmn:sequenceFlow id="P06-N-F32" sourceRef="P06-N-A11" targetRef="P06-N-E03" />
+    <bpmn:sequenceFlow id="P06-N-F33" sourceRef="P06-N-C2" targetRef="P06-N-A06" />
+    <bpmn:sequenceFlow id="P06-N-F34" sourceRef="P06-N-A06" targetRef="P06-N-E05" />
+    <bpmn:sequenceFlow id="P06-N-F35" sourceRef="P06-N-C3" targetRef="P06-N-A10" />
+    <bpmn:sequenceFlow id="P06-N-F36" sourceRef="P06-N-A10" targetRef="P06-N-E05b" />
+    <bpmn:sequenceFlow id="P06-N-F37" sourceRef="P06-N-C4" targetRef="P06-N-A03" />
+    <bpmn:sequenceFlow id="P06-N-F38" sourceRef="P06-N-A03" targetRef="P06-N-E04" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P06-N-DI">
+    <bpmndi:BPMNPlane id="P06-N-PLANE" bpmnElement="P06-N-COL">
+      <bpmndi:BPMNShape id="P06-N-POOL-I_di" bpmnElement="P06-N-POOL-I" isHorizontal="true">
+        <dc:Bounds x="160" y="60" width="2862" height="720" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-L-AD_di" bpmnElement="P06-N-L-AD" isHorizontal="true">
+        <dc:Bounds x="190" y="660" width="2832" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-L-CO_di" bpmnElement="P06-N-L-CO" isHorizontal="true">
+        <dc:Bounds x="190" y="420" width="2832" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-L-SI_di" bpmnElement="P06-N-L-SI" isHorizontal="true">
+        <dc:Bounds x="190" y="60" width="2832" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-E01_di" bpmnElement="P06-N-E01">
+        <dc:Bounds x="223" y="462" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="263" y="502" width="65" height="66" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A01_di" bpmnElement="P06-N-A01">
+        <dc:Bounds x="339" y="440" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D01_di" bpmnElement="P06-N-D01" isMarkerVisible="true">
+        <dc:Bounds x="526" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="584" y="458" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T1_di" bpmnElement="P06-N-T1">
+        <dc:Bounds x="533" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="509" y="322" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A02_di" bpmnElement="P06-N-A02">
+        <dc:Bounds x="677" y="440" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D02_di" bpmnElement="P06-N-D02" isMarkerVisible="true">
+        <dc:Bounds x="877" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="872" y="511" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T2_di" bpmnElement="P06-N-T2">
+        <dc:Bounds x="884" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="866" y="322" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D03_di" bpmnElement="P06-N-D03" isMarkerVisible="true">
+        <dc:Bounds x="1201" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1259" y="458" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A04_di" bpmnElement="P06-N-A04">
+        <dc:Bounds x="1284" y="680" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-C1_di" bpmnElement="P06-N-C1">
+        <dc:Bounds x="1330" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1305" y="624" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-GMV_di" bpmnElement="P06-N-GMV" isMarkerVisible="true">
+        <dc:Bounds x="1431" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-AV04_di" bpmnElement="P06-N-AV04">
+        <dc:Bounds x="1514" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D04_di" bpmnElement="P06-N-D04" isMarkerVisible="true">
+        <dc:Bounds x="1674" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1732" y="565" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T3_di" bpmnElement="P06-N-T3">
+        <dc:Bounds x="1681" y="462" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1663" y="442" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T4_di" bpmnElement="P06-N-T4">
+        <dc:Bounds x="1559" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1544" y="744" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T5_di" bpmnElement="P06-N-T5">
+        <dc:Bounds x="1816" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1801" y="744" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-GMC_di" bpmnElement="P06-N-GMC" isMarkerVisible="true">
+        <dc:Bounds x="1876" y="455" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D05_di" bpmnElement="P06-N-D05" isMarkerVisible="true">
+        <dc:Bounds x="2038" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2096" y="445" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T6_di" bpmnElement="P06-N-T6">
+        <dc:Bounds x="2045" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2027" y="322" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T7_di" bpmnElement="P06-N-T7">
+        <dc:Bounds x="2045" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2030" y="624" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T8_di" bpmnElement="P06-N-T8">
+        <dc:Bounds x="2194" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2179" y="624" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A07_di" bpmnElement="P06-N-A07">
+        <dc:Bounds x="2189" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A08_di" bpmnElement="P06-N-A08">
+        <dc:Bounds x="677" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-XCOM_di" bpmnElement="P06-N-XCOM">
+        <dc:Bounds x="812" y="680" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-D06_di" bpmnElement="P06-N-D06" isMarkerVisible="true">
+        <dc:Bounds x="999" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="901" y="565" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T9_di" bpmnElement="P06-N-T9">
+        <dc:Bounds x="857" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="842" y="624" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-T10_di" bpmnElement="P06-N-T10">
+        <dc:Bounds x="1114" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1096" y="624" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A09_di" bpmnElement="P06-N-A09">
+        <dc:Bounds x="1136" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-GME_di" bpmnElement="P06-N-GME" isMarkerVisible="true">
+        <dc:Bounds x="2565" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A11_di" bpmnElement="P06-N-A11">
+        <dc:Bounds x="2729" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-E03_di" bpmnElement="P06-N-E03">
+        <dc:Bounds x="2923" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="144" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-C2_di" bpmnElement="P06-N-C2">
+        <dc:Bounds x="2410" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2395" y="264" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A06_di" bpmnElement="P06-N-A06">
+        <dc:Bounds x="2540" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-E05_di" bpmnElement="P06-N-E05">
+        <dc:Bounds x="2923" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="264" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-C3_di" bpmnElement="P06-N-C3">
+        <dc:Bounds x="2410" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2395" y="384" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A10_di" bpmnElement="P06-N-A10">
+        <dc:Bounds x="2540" y="320" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-E05b_di" bpmnElement="P06-N-E05b">
+        <dc:Bounds x="2923" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="384" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-C4_di" bpmnElement="P06-N-C4">
+        <dc:Bounds x="2410" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2392" y="624" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-A03_di" bpmnElement="P06-N-A03">
+        <dc:Bounds x="2540" y="560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06-N-E04_di" bpmnElement="P06-N-E04">
+        <dc:Bounds x="2923" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="624" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P06-N-F01_di" bpmnElement="P06-N-F01">
+        <di:waypoint x="259" y="480" />
+        <di:waypoint x="339" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F02_di" bpmnElement="P06-N-F02">
+        <di:waypoint x="439" y="480" />
+        <di:waypoint x="526" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F03_di" bpmnElement="P06-N-F03">
+        <di:waypoint x="576" y="480" />
+        <di:waypoint x="677" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="582" y="487" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F04_di" bpmnElement="P06-N-F04">
+        <di:waypoint x="551" y="455" />
+        <di:waypoint x="551" y="378" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="558" y="384" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F05_di" bpmnElement="P06-N-F05">
+        <di:waypoint x="551" y="505" />
+        <di:waypoint x="551" y="600" />
+        <di:waypoint x="677" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="558" y="511" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F06_di" bpmnElement="P06-N-F06">
+        <di:waypoint x="777" y="480" />
+        <di:waypoint x="877" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F07_di" bpmnElement="P06-N-F07">
+        <di:waypoint x="927" y="480" />
+        <di:waypoint x="1201" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="933" y="459" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F08_di" bpmnElement="P06-N-F08">
+        <di:waypoint x="902" y="455" />
+        <di:waypoint x="902" y="378" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="775" y="384" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F09_di" bpmnElement="P06-N-F09">
+        <di:waypoint x="1226" y="455" />
+        <di:waypoint x="1226" y="400" />
+        <di:waypoint x="1901" y="400" />
+        <di:waypoint x="1901" y="455" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1233" y="426" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F10_di" bpmnElement="P06-N-F10">
+        <di:waypoint x="1226" y="505" />
+        <di:waypoint x="1226" y="720" />
+        <di:waypoint x="1284" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1233" y="511" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F11_di" bpmnElement="P06-N-F11">
+        <di:waypoint x="1402" y="720" />
+        <di:waypoint x="1456" y="720" />
+        <di:waypoint x="1456" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F12_di" bpmnElement="P06-N-F12">
+        <di:waypoint x="1366" y="600" />
+        <di:waypoint x="1431" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F13_di" bpmnElement="P06-N-F13">
+        <di:waypoint x="1481" y="600" />
+        <di:waypoint x="1514" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F14_di" bpmnElement="P06-N-F14">
+        <di:waypoint x="1614" y="600" />
+        <di:waypoint x="1674" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F15_di" bpmnElement="P06-N-F15">
+        <di:waypoint x="1732" y="600" />
+        <di:waypoint x="1901" y="600" />
+        <di:waypoint x="1901" y="505" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1798" y="607" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F16_di" bpmnElement="P06-N-F16">
+        <di:waypoint x="1699" y="575" />
+        <di:waypoint x="1699" y="498" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1706" y="504" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F17_di" bpmnElement="P06-N-F17">
+        <di:waypoint x="1699" y="625" />
+        <di:waypoint x="1699" y="720" />
+        <di:waypoint x="1595" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1706" y="671" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F18_di" bpmnElement="P06-N-F18">
+        <di:waypoint x="1724" y="600" />
+        <di:waypoint x="1793" y="600" />
+        <di:waypoint x="1793" y="720" />
+        <di:waypoint x="1816" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1800" y="636" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F19_di" bpmnElement="P06-N-F19">
+        <di:waypoint x="1926" y="480" />
+        <di:waypoint x="2038" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F20_di" bpmnElement="P06-N-F20">
+        <di:waypoint x="2097" y="480" />
+        <di:waypoint x="2239" y="480" />
+        <di:waypoint x="2239" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2127" y="487" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F21_di" bpmnElement="P06-N-F21">
+        <di:waypoint x="2063" y="455" />
+        <di:waypoint x="2063" y="378" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2070" y="384" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F22_di" bpmnElement="P06-N-F22">
+        <di:waypoint x="2063" y="505" />
+        <di:waypoint x="2063" y="582" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1976" y="511" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F23_di" bpmnElement="P06-N-F23">
+        <di:waypoint x="2088" y="480" />
+        <di:waypoint x="2117" y="480" />
+        <di:waypoint x="2117" y="600" />
+        <di:waypoint x="2194" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2124" y="506" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F24_di" bpmnElement="P06-N-F24">
+        <di:waypoint x="2239" y="200" />
+        <di:waypoint x="2239" y="120" />
+        <di:waypoint x="2556" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F25_di" bpmnElement="P06-N-F25">
+        <di:waypoint x="727" y="640" />
+        <di:waypoint x="727" y="720" />
+        <di:waypoint x="812" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F26_di" bpmnElement="P06-N-F26">
+        <di:waypoint x="929" y="720" />
+        <di:waypoint x="1024" y="720" />
+        <di:waypoint x="1024" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F27_di" bpmnElement="P06-N-F27">
+        <di:waypoint x="1024" y="575" />
+        <di:waypoint x="1024" y="120" />
+        <di:waypoint x="1136" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1031" y="126" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F28_di" bpmnElement="P06-N-F28">
+        <di:waypoint x="1049" y="600" />
+        <di:waypoint x="1114" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1055" y="566" width="50" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F29_di" bpmnElement="P06-N-F29">
+        <di:waypoint x="999" y="600" />
+        <di:waypoint x="893" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="899" y="607" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F30_di" bpmnElement="P06-N-F30">
+        <di:waypoint x="1236" y="120" />
+        <di:waypoint x="2565" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F31_di" bpmnElement="P06-N-F31">
+        <di:waypoint x="2615" y="120" />
+        <di:waypoint x="2729" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F32_di" bpmnElement="P06-N-F32">
+        <di:waypoint x="2829" y="120" />
+        <di:waypoint x="2923" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F33_di" bpmnElement="P06-N-F33">
+        <di:waypoint x="2446" y="240" />
+        <di:waypoint x="2540" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F34_di" bpmnElement="P06-N-F34">
+        <di:waypoint x="2640" y="240" />
+        <di:waypoint x="2923" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F35_di" bpmnElement="P06-N-F35">
+        <di:waypoint x="2446" y="360" />
+        <di:waypoint x="2540" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F36_di" bpmnElement="P06-N-F36">
+        <di:waypoint x="2640" y="360" />
+        <di:waypoint x="2923" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F37_di" bpmnElement="P06-N-F37">
+        <di:waypoint x="2446" y="600" />
+        <di:waypoint x="2540" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-F38_di" bpmnElement="P06-N-F38">
+        <di:waypoint x="2640" y="600" />
+        <di:waypoint x="2923" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P06-N-POOL-C_di" bpmnElement="P06-N-POOL-C" isHorizontal="true">
+        <dc:Bounds x="160" y="820" width="2862" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P06-N-MF01_di" bpmnElement="P06-N-MF01">
+        <di:waypoint x="1309" y="760" />
+        <di:waypoint x="1309" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1314" y="783" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-MF02_di" bpmnElement="P06-N-MF02">
+        <di:waypoint x="1359" y="820" />
+        <di:waypoint x="1359" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1364" y="783" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-MF03_di" bpmnElement="P06-N-MF03">
+        <di:waypoint x="862" y="760" />
+        <di:waypoint x="862" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="867" y="783" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P06-N-MF04_di" bpmnElement="P06-N-MF04">
+        <di:waypoint x="2779" y="160" />
+        <di:waypoint x="2779" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2784" y="164" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

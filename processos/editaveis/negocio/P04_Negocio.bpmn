@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P04-N-DEF" targetNamespace="urn:ifes:sgmp:negocio" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="P04-N-COL">
+    <bpmn:participant id="P04-N-POOL-I" name="Integra Manutenção Predial" processRef="P04-N-PROC" />
+    <bpmn:participant id="P04-N-POOL-C" name="Cliente (CC)" />
+    <bpmn:participant id="P04-N-POOL-F" name="Fornecedor (FM)" />
+    <bpmn:messageFlow id="P04-N-MF01" name="M07" sourceRef="P04-N-A02" targetRef="P04-N-POOL-F" />
+    <bpmn:messageFlow id="P04-N-MF02" name="M08" sourceRef="P04-N-POOL-F" targetRef="P04-N-A02" />
+    <bpmn:messageFlow id="P04-N-MF03" name="M09-P" sourceRef="P04-N-A04" targetRef="P04-N-POOL-C" />
+    <bpmn:messageFlow id="P04-N-MF04" name="M09-R" sourceRef="P04-N-POOL-C" targetRef="P04-N-A04" />
+    <bpmn:messageFlow id="P04-N-MF05" name="M10-P" sourceRef="P04-N-A06" targetRef="P04-N-POOL-F" />
+    <bpmn:messageFlow id="P04-N-MF06" name="M10-C/E" sourceRef="P04-N-POOL-F" targetRef="P04-N-A06" />
+    <bpmn:messageFlow id="P04-N-MF07" name="M10-A" sourceRef="P04-N-A10" targetRef="P04-N-POOL-F" />
+    <bpmn:messageFlow id="P04-N-MF08" name="M10-D" sourceRef="P04-N-POOL-F" targetRef="P04-N-A10" />
+  </bpmn:collaboration>
+  <bpmn:process id="P04-N-PROC" name="P04 — Aquisição de materiais (nível de negócio)" isExecutable="false">
+    <bpmn:laneSet id="P04-N-LS">
+      <bpmn:lane id="P04-N-L-TE" name="Técnico (TE)">
+        <bpmn:flowNodeRef>P04-N-E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LI1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LI2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D06</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P04-N-L-CO" name="Coordenador (CO)">
+        <bpmn:flowNodeRef>P04-N-AV01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LA1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LI3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LAC</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P04-N-L-AD" name="Apoio administrativo (AD)">
+        <bpmn:flowNodeRef>P04-N-A02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-GMA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LI4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-D05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-LIC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-GMB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-A12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-E06a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04-N-E06b</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P04-N-E01" name="Necessidade de material (P03)">
+      <bpmn:documentation>P04-E01</bpmn:documentation>
+      <bpmn:outgoing>P04-N-F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="P04-N-A01" name="Conferir especificação e disponibilidade">
+      <bpmn:documentation>P04-A01</bpmn:documentation>
+      <bpmn:incoming>P04-N-F01</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P04-N-AV01" name="Verificar necessidade e autorização">
+      <bpmn:documentation>P04-X-AV01</bpmn:documentation>
+      <bpmn:incoming>P04-N-F02</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P04-N-D01" name="Necessidade?">
+      <bpmn:documentation>P04-D01</bpmn:documentation>
+      <bpmn:incoming>P04-N-F03</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F04</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F05</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P04-N-LI1" name="Impedimento">
+      <bpmn:incoming>P04-N-F05</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P04-N-LI1_ld" name="Impedimento" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="P04-N-LA1" name="Atendida">
+      <bpmn:incoming>P04-N-F06</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P04-N-LA1_ld" name="Atendida" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="P04-N-A02" name="Consultar fornecedores e aguardar propostas (prazo)">
+      <bpmn:documentation>P04-A02, P04-E02. Até dois fornecedores.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F04</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P04-N-A03" name="Selecionar proposta e verificar cobertura">
+      <bpmn:documentation>P04-A03</bpmn:documentation>
+      <bpmn:incoming>P04-N-F07</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P04-N-D02" name="Cobertura?">
+      <bpmn:documentation>P04-D02</bpmn:documentation>
+      <bpmn:incoming>P04-N-F08</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F09</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F10</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P04-N-LI2" name="Impedimento">
+      <bpmn:incoming>P04-N-F09</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P04-N-LI2_ld" name="Impedimento" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="P04-N-A04" name="Solicitar e registrar autorização do cliente (prazo)">
+      <bpmn:documentation>P04-A04, P04-E03. Silêncio ou expiração não autoriza.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F11</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P04-N-D03" name="Autorização válida?">
+      <bpmn:documentation>P04-X-AV03, P04-D03. Somente autorização expressa, vigente e suficiente.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F12</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F13</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P04-N-LI3" name="Impedimento">
+      <bpmn:incoming>P04-N-F14</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P04-N-LI3_ld" name="Impedimento" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="P04-N-GMA" name="">
+      <bpmn:incoming>P04-N-F10</bpmn:incoming>
+      <bpmn:incoming>P04-N-F13</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P04-N-D04" name="Apto a formalizar?">
+      <bpmn:documentation>P04-D04. Contrato, proposta, autorização, sem retirada ou duplicidade.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F15</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F16</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="P04-N-LI4" name="Impedimento">
+      <bpmn:incoming>P04-N-F17</bpmn:incoming>
+      <bpmn:linkEventDefinition id="P04-N-LI4_ld" name="Impedimento" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="P04-N-A06" name="Formalizar pedido e aguardar confirmação e entrega">
+      <bpmn:documentation>P04-A06, P04-E04, P04-E05. Não assume recebimento por silêncio.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F16</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P04-N-D05" name="Retorno satisfatório?">
+      <bpmn:incoming>P04-N-F18</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F19</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P04-N-A08" name="Conferir material recebido">
+      <bpmn:documentation>P04-A08. Complemento único, seguro e no prazo pode ser solicitado por AD (P04-A09, M10-K) e conferido de novo.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F19</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="P04-N-D06" name="Material adequado?">
+      <bpmn:documentation>P04-D06</bpmn:documentation>
+      <bpmn:incoming>P04-N-F21</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F22</bpmn:outgoing>
+      <bpmn:outgoing>P04-N-F23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="P04-N-A10" name="Apurar compromisso com fornecedor (prazo)">
+      <bpmn:documentation>P04-A10, P04-E07. Preserva resultado parcial e compromisso residual.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F20</bpmn:incoming>
+      <bpmn:incoming>P04-N-F23</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="P04-N-LIC" name="Impedimento">
+      <bpmn:outgoing>P04-N-F25</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P04-N-LIC_ld" name="Impedimento" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="P04-N-GMB" name="">
+      <bpmn:incoming>P04-N-F24</bpmn:incoming>
+      <bpmn:incoming>P04-N-F25</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="P04-N-LAC" name="Atendida">
+      <bpmn:outgoing>P04-N-F27</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="P04-N-LAC_ld" name="Atendida" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="P04-N-A11" name="Publicar resultado: Atendida">
+      <bpmn:documentation>P04-A11</bpmn:documentation>
+      <bpmn:incoming>P04-N-F22</bpmn:incoming>
+      <bpmn:incoming>P04-N-F27</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F28</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P04-N-A12" name="Publicar resultado: Não atendida ou Cancelada">
+      <bpmn:documentation>P04-A12. Cancelada só por retirada expressa.</bpmn:documentation>
+      <bpmn:incoming>P04-N-F26</bpmn:incoming>
+      <bpmn:outgoing>P04-N-F29</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="P04-N-E06a" name="Material atendido">
+      <bpmn:documentation>P04-E06</bpmn:documentation>
+      <bpmn:incoming>P04-N-F28</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="P04-N-E06b" name="Necessidade não atendida">
+      <bpmn:documentation>P04-E06</bpmn:documentation>
+      <bpmn:incoming>P04-N-F29</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="P04-N-F01" sourceRef="P04-N-E01" targetRef="P04-N-A01" />
+    <bpmn:sequenceFlow id="P04-N-F02" sourceRef="P04-N-A01" targetRef="P04-N-AV01" />
+    <bpmn:sequenceFlow id="P04-N-F03" sourceRef="P04-N-AV01" targetRef="P04-N-D01" />
+    <bpmn:sequenceFlow id="P04-N-F04" name="Comprar" sourceRef="P04-N-D01" targetRef="P04-N-A02" />
+    <bpmn:sequenceFlow id="P04-N-F05" name="Inválida ou retirada" sourceRef="P04-N-D01" targetRef="P04-N-LI1" />
+    <bpmn:sequenceFlow id="P04-N-F06" name="Já suficiente" sourceRef="P04-N-D01" targetRef="P04-N-LA1" />
+    <bpmn:sequenceFlow id="P04-N-F07" sourceRef="P04-N-A02" targetRef="P04-N-A03" />
+    <bpmn:sequenceFlow id="P04-N-F08" sourceRef="P04-N-A03" targetRef="P04-N-D02" />
+    <bpmn:sequenceFlow id="P04-N-F09" name="Sem proposta viável" sourceRef="P04-N-D02" targetRef="P04-N-LI2" />
+    <bpmn:sequenceFlow id="P04-N-F10" name="Coberta" sourceRef="P04-N-D02" targetRef="P04-N-GMA" />
+    <bpmn:sequenceFlow id="P04-N-F11" name="Extra ou incerta" sourceRef="P04-N-D02" targetRef="P04-N-A04" />
+    <bpmn:sequenceFlow id="P04-N-F12" sourceRef="P04-N-A04" targetRef="P04-N-D03" />
+    <bpmn:sequenceFlow id="P04-N-F13" name="Sim" sourceRef="P04-N-D03" targetRef="P04-N-GMA" />
+    <bpmn:sequenceFlow id="P04-N-F14" name="Não" sourceRef="P04-N-D03" targetRef="P04-N-LI3" />
+    <bpmn:sequenceFlow id="P04-N-F15" sourceRef="P04-N-GMA" targetRef="P04-N-D04" />
+    <bpmn:sequenceFlow id="P04-N-F16" name="Sim" sourceRef="P04-N-D04" targetRef="P04-N-A06" />
+    <bpmn:sequenceFlow id="P04-N-F17" name="Não" sourceRef="P04-N-D04" targetRef="P04-N-LI4" />
+    <bpmn:sequenceFlow id="P04-N-F18" sourceRef="P04-N-A06" targetRef="P04-N-D05" />
+    <bpmn:sequenceFlow id="P04-N-F19" name="Sim" sourceRef="P04-N-D05" targetRef="P04-N-A08" />
+    <bpmn:sequenceFlow id="P04-N-F20" name="Não" sourceRef="P04-N-D05" targetRef="P04-N-A10" />
+    <bpmn:sequenceFlow id="P04-N-F21" sourceRef="P04-N-A08" targetRef="P04-N-D06" />
+    <bpmn:sequenceFlow id="P04-N-F22" name="Integral" sourceRef="P04-N-D06" targetRef="P04-N-A11" />
+    <bpmn:sequenceFlow id="P04-N-F23" name="Insuficiente" sourceRef="P04-N-D06" targetRef="P04-N-A10" />
+    <bpmn:sequenceFlow id="P04-N-F24" sourceRef="P04-N-A10" targetRef="P04-N-GMB" />
+    <bpmn:sequenceFlow id="P04-N-F25" sourceRef="P04-N-LIC" targetRef="P04-N-GMB" />
+    <bpmn:sequenceFlow id="P04-N-F26" sourceRef="P04-N-GMB" targetRef="P04-N-A12" />
+    <bpmn:sequenceFlow id="P04-N-F27" sourceRef="P04-N-LAC" targetRef="P04-N-A11" />
+    <bpmn:sequenceFlow id="P04-N-F28" sourceRef="P04-N-A11" targetRef="P04-N-E06a" />
+    <bpmn:sequenceFlow id="P04-N-F29" sourceRef="P04-N-A12" targetRef="P04-N-E06b" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P04-N-DI">
+    <bpmndi:BPMNPlane id="P04-N-PLANE" bpmnElement="P04-N-COL">
+      <bpmndi:BPMNShape id="P04-N-POOL-I_di" bpmnElement="P04-N-POOL-I" isHorizontal="true">
+        <dc:Bounds x="160" y="160" width="2889" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-L-AD_di" bpmnElement="P04-N-L-AD" isHorizontal="true">
+        <dc:Bounds x="190" y="520" width="2859" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-L-CO_di" bpmnElement="P04-N-L-CO" isHorizontal="true">
+        <dc:Bounds x="190" y="280" width="2859" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-L-TE_di" bpmnElement="P04-N-L-TE" isHorizontal="true">
+        <dc:Bounds x="190" y="160" width="2859" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-E01_di" bpmnElement="P04-N-E01">
+        <dc:Bounds x="250" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="244" y="244" width="130" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A01_di" bpmnElement="P04-N-A01">
+        <dc:Bounds x="380" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-AV01_di" bpmnElement="P04-N-AV01">
+        <dc:Bounds x="542" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D01_di" bpmnElement="P04-N-D01" isMarkerVisible="true">
+        <dc:Bounds x="756" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="318" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LI1_di" bpmnElement="P04-N-LI1">
+        <dc:Bounds x="763" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="741" y="182" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LA1_di" bpmnElement="P04-N-LA1">
+        <dc:Bounds x="898" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="834" y="482" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A02_di" bpmnElement="P04-N-A02">
+        <dc:Bounds x="731" y="540" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A03_di" bpmnElement="P04-N-A03">
+        <dc:Bounds x="1001" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D02_di" bpmnElement="P04-N-D02" isMarkerVisible="true">
+        <dc:Bounds x="1215" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1135" y="318" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LI2_di" bpmnElement="P04-N-LI2">
+        <dc:Bounds x="1222" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1200" y="182" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A04_di" bpmnElement="P04-N-A04">
+        <dc:Bounds x="1298" y="540" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D03_di" bpmnElement="P04-N-D03" isMarkerVisible="true">
+        <dc:Bounds x="1512" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1492" y="402" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LI3_di" bpmnElement="P04-N-LI3">
+        <dc:Bounds x="1411" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1389" y="484" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-GMA_di" bpmnElement="P04-N-GMA" isMarkerVisible="true">
+        <dc:Bounds x="1674" y="555" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D04_di" bpmnElement="P04-N-D04" isMarkerVisible="true">
+        <dc:Bounds x="1809" y="555" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1867" y="545" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LI4_di" bpmnElement="P04-N-LI4">
+        <dc:Bounds x="1816" y="682" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1794" y="724" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A06_di" bpmnElement="P04-N-A06">
+        <dc:Bounds x="1973" y="540" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D05_di" bpmnElement="P04-N-D05" isMarkerVisible="true">
+        <dc:Bounds x="2187" y="555" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2245" y="545" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A08_di" bpmnElement="P04-N-A08">
+        <dc:Bounds x="2162" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-D06_di" bpmnElement="P04-N-D06" isMarkerVisible="true">
+        <dc:Bounds x="2376" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2434" y="185" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A10_di" bpmnElement="P04-N-A10">
+        <dc:Bounds x="2351" y="660" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LIC_di" bpmnElement="P04-N-LIC">
+        <dc:Bounds x="2545" y="562" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2523" y="542" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-GMB_di" bpmnElement="P04-N-GMB" isMarkerVisible="true">
+        <dc:Bounds x="2538" y="675" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-LAC_di" bpmnElement="P04-N-LAC">
+        <dc:Bounds x="2761" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2749" y="422" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A11_di" bpmnElement="P04-N-A11">
+        <dc:Bounds x="2729" y="540" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-A12_di" bpmnElement="P04-N-A12">
+        <dc:Bounds x="2729" y="660" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-E06a_di" bpmnElement="P04-N-E06a">
+        <dc:Bounds x="2923" y="562" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="604" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-E06b_di" bpmnElement="P04-N-E06b">
+        <dc:Bounds x="2923" y="682" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2896" y="724" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P04-N-F01_di" bpmnElement="P04-N-F01">
+        <di:waypoint x="286" y="220" />
+        <di:waypoint x="380" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F02_di" bpmnElement="P04-N-F02">
+        <di:waypoint x="480" y="220" />
+        <di:waypoint x="517" y="220" />
+        <di:waypoint x="517" y="340" />
+        <di:waypoint x="542" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F03_di" bpmnElement="P04-N-F03">
+        <di:waypoint x="642" y="340" />
+        <di:waypoint x="756" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F04_di" bpmnElement="P04-N-F04">
+        <di:waypoint x="781" y="365" />
+        <di:waypoint x="781" y="540" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="721" y="371" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F05_di" bpmnElement="P04-N-F05">
+        <di:waypoint x="781" y="315" />
+        <di:waypoint x="781" y="238" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="788" y="244" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F06_di" bpmnElement="P04-N-F06">
+        <di:waypoint x="806" y="340" />
+        <di:waypoint x="841" y="340" />
+        <di:waypoint x="841" y="460" />
+        <di:waypoint x="898" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="848" y="346" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F07_di" bpmnElement="P04-N-F07">
+        <di:waypoint x="831" y="580" />
+        <di:waypoint x="949" y="580" />
+        <di:waypoint x="949" y="340" />
+        <di:waypoint x="1001" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F08_di" bpmnElement="P04-N-F08">
+        <di:waypoint x="1101" y="340" />
+        <di:waypoint x="1215" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F09_di" bpmnElement="P04-N-F09">
+        <di:waypoint x="1240" y="315" />
+        <di:waypoint x="1240" y="238" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1153" y="244" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F10_di" bpmnElement="P04-N-F10">
+        <di:waypoint x="1265" y="340" />
+        <di:waypoint x="1699" y="340" />
+        <di:waypoint x="1699" y="555" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1379" y="319" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F11_di" bpmnElement="P04-N-F11">
+        <di:waypoint x="1240" y="365" />
+        <di:waypoint x="1240" y="580" />
+        <di:waypoint x="1298" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1153" y="371" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F12_di" bpmnElement="P04-N-F12">
+        <di:waypoint x="1398" y="580" />
+        <di:waypoint x="1537" y="580" />
+        <di:waypoint x="1537" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F13_di" bpmnElement="P04-N-F13">
+        <di:waypoint x="1570" y="460" />
+        <di:waypoint x="1618" y="460" />
+        <di:waypoint x="1618" y="580" />
+        <di:waypoint x="1665" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1576" y="439" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F14_di" bpmnElement="P04-N-F14">
+        <di:waypoint x="1512" y="460" />
+        <di:waypoint x="1447" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1453" y="439" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F15_di" bpmnElement="P04-N-F15">
+        <di:waypoint x="1724" y="580" />
+        <di:waypoint x="1809" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F16_di" bpmnElement="P04-N-F16">
+        <di:waypoint x="1859" y="580" />
+        <di:waypoint x="1973" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1865" y="587" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F17_di" bpmnElement="P04-N-F17">
+        <di:waypoint x="1834" y="605" />
+        <di:waypoint x="1834" y="682" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1841" y="611" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F18_di" bpmnElement="P04-N-F18">
+        <di:waypoint x="2073" y="580" />
+        <di:waypoint x="2187" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F19_di" bpmnElement="P04-N-F19">
+        <di:waypoint x="2212" y="555" />
+        <di:waypoint x="2212" y="260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2219" y="286" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F20_di" bpmnElement="P04-N-F20">
+        <di:waypoint x="2212" y="605" />
+        <di:waypoint x="2212" y="700" />
+        <di:waypoint x="2351" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2219" y="611" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F21_di" bpmnElement="P04-N-F21">
+        <di:waypoint x="2262" y="220" />
+        <di:waypoint x="2376" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F22_di" bpmnElement="P04-N-F22">
+        <di:waypoint x="2426" y="220" />
+        <di:waypoint x="2630" y="220" />
+        <di:waypoint x="2630" y="580" />
+        <di:waypoint x="2729" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2432" y="227" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F23_di" bpmnElement="P04-N-F23">
+        <di:waypoint x="2401" y="245" />
+        <di:waypoint x="2401" y="660" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2408" y="291" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F24_di" bpmnElement="P04-N-F24">
+        <di:waypoint x="2451" y="700" />
+        <di:waypoint x="2538" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F25_di" bpmnElement="P04-N-F25">
+        <di:waypoint x="2563" y="598" />
+        <di:waypoint x="2563" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F26_di" bpmnElement="P04-N-F26">
+        <di:waypoint x="2588" y="700" />
+        <di:waypoint x="2729" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F27_di" bpmnElement="P04-N-F27">
+        <di:waypoint x="2779" y="478" />
+        <di:waypoint x="2779" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F28_di" bpmnElement="P04-N-F28">
+        <di:waypoint x="2829" y="580" />
+        <di:waypoint x="2923" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-F29_di" bpmnElement="P04-N-F29">
+        <di:waypoint x="2829" y="700" />
+        <di:waypoint x="2923" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P04-N-POOL-C_di" bpmnElement="P04-N-POOL-C" isHorizontal="true">
+        <dc:Bounds x="160" y="60" width="2889" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04-N-POOL-F_di" bpmnElement="P04-N-POOL-F" isHorizontal="true">
+        <dc:Bounds x="160" y="800" width="2889" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P04-N-MF01_di" bpmnElement="P04-N-MF01">
+        <di:waypoint x="756" y="620" />
+        <di:waypoint x="756" y="800" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="761" y="624" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF02_di" bpmnElement="P04-N-MF02">
+        <di:waypoint x="806" y="800" />
+        <di:waypoint x="806" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="811" y="624" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF03_di" bpmnElement="P04-N-MF03">
+        <di:waypoint x="1323" y="540" />
+        <di:waypoint x="1323" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1328" y="124" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF04_di" bpmnElement="P04-N-MF04">
+        <di:waypoint x="1373" y="120" />
+        <di:waypoint x="1373" y="540" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1378" y="124" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF05_di" bpmnElement="P04-N-MF05">
+        <di:waypoint x="1998" y="620" />
+        <di:waypoint x="1998" y="800" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1953" y="624" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF06_di" bpmnElement="P04-N-MF06">
+        <di:waypoint x="2048" y="800" />
+        <di:waypoint x="2048" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2053" y="624" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF07_di" bpmnElement="P04-N-MF07">
+        <di:waypoint x="2376" y="740" />
+        <di:waypoint x="2376" y="800" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2381" y="763" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P04-N-MF08_di" bpmnElement="P04-N-MF08">
+        <di:waypoint x="2426" y="800" />
+        <di:waypoint x="2426" y="740" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2431" y="763" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

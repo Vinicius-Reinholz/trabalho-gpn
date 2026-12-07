@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="COL01-DEF" targetNamespace="urn:ifes:sgmp">
+  <bpmn:message id="COL01-MSG-M15-P" name="M15-P" />
+  <bpmn:message id="COL01-MSG-M15-N" name="M15-N" />
+  <bpmn:message id="COL01-MSG-M15-F" name="M15-F" />
+  <bpmn:message id="COL01-MSG-M16-M" name="M16-M" />
+  <bpmn:message id="COL01-MSG-M16-R" name="M16-R" />
+  <bpmn:message id="COL01-MSG-M16-H" name="M16-H" />
+  <bpmn:collaboration id="COL01-COL">
+    <bpmn:participant id="COL01-POOL-I" name="Integra Manutenção Predial" processRef="COL01-PROC-I" />
+    <bpmn:participant id="COL01-POOL-C" name="Cliente — aberto (RC)" processRef="COL01-PROC-C" />
+    <bpmn:messageFlow id="COL01-MF-001" name="M15-P" sourceRef="COL01-A04" targetRef="COL01-X-C-I"><bpmn:documentation>Pedido de confirmação expressa da versão; prazo original.</bpmn:documentation></bpmn:messageFlow>
+    <bpmn:messageFlow id="COL01-MF-002" name="M15-N" sourceRef="COL01-A06" targetRef="COL01-X-C-INN"><bpmn:documentation>Pendência sem confirmação.</bpmn:documentation></bpmn:messageFlow>
+    <bpmn:messageFlow id="COL01-MF-004" name="M15-F" sourceRef="COL01-A11" targetRef="COL01-X-C-INF"><bpmn:documentation>Desfecho de resolução confirmada; cancelamento é comunicado pelo P06 integral.</bpmn:documentation></bpmn:messageFlow>
+    <bpmn:messageFlow id="COL01-MF-005" name="M16-M" sourceRef="COL01-X-C-M" targetRef="COL01-E02-M"><bpmn:documentation>Confirmação ou discordância, somente se espera correlata ativa e no prazo.</bpmn:documentation></bpmn:messageFlow>
+    <bpmn:messageFlow id="COL01-MF-006" name="M16-R" sourceRef="COL01-X-C-R" targetRef="COL01-E02-R"><bpmn:documentation>Retirada durante espera correlata.</bpmn:documentation></bpmn:messageFlow>
+    <bpmn:messageFlow id="COL01-MF-007" name="M16-H" sourceRef="COL01-X-C-LA" targetRef="COL01-POOL-I"><bpmn:documentation>Manifestação fora de espera registrada; CO decide encaminhamento/retomada.</bpmn:documentation></bpmn:messageFlow>
+  </bpmn:collaboration>
+  <bpmn:process id="COL01-PROC-I" isExecutable="false">
+    <bpmn:laneSet id="COL01-PROC-I-LS">
+      <bpmn:lane id="COL01-LANE-I-CO" name="Coordenador de manutenção">
+        <bpmn:flowNodeRef>COL01-X-AV04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-D04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-A03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-T-X-AV04</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="COL01-LANE-I-AD" name="Apoio administrativo">
+        <bpmn:flowNodeRef>COL01-A04</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="COL01-LANE-I-SI" name="SGMP — registros e eventos automatizados">
+        <bpmn:flowNodeRef>COL01-E01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E02-M</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E02-R</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E02-T</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-D05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-A07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-A11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-A06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-A10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-E05</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="COL01-E01" name="Parecer favorável vigente">
+      <bpmn:documentation>Recorte iniciado quando P06-A02/D02 já produziu parecer técnico favorável para OS corretiva de versão vigente e P06-A04 deve solicitar confirmação; não inicia novo episódio de OS. Não representa os demais inícios de P06.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-001</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="COL01-E01-ED"><bpmn:condition xsi:type="bpmn:tFormalExpression">Recorte iniciado quando P06-A02/D02 já produziu parecer técnico favorável para OS corretiva de versão vigente e P06-A04 deve solicitar confirmação; não inicia novo episódio de OS. Não representa os de</bpmn:condition></bpmn:conditionalEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:userTask id="COL01-A04" name="Solicitar confirmação">
+      <bpmn:documentation>Comunicar parecer favorável ao RC, solicitar confirmação expressa da versão e marcar Aguardando confirmação.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-001</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-002</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:eventBasedGateway id="COL01-E02" name="Aguardar confirmação" eventGatewayType="Exclusive" instantiate="false">
+      <bpmn:documentation>Aguardar manifestação ou retirada identificada e vencimento do prazo original, conforme P06. Falhas de gravação durante espera e demais exceções operacionais são detalhadas no modelo P06, não duplicadas nesta projeção.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-002</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-003</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-004</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-005</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="COL01-E02-M" name="Confirmação ou discordância">
+      <bpmn:documentation>M16-M, manifestação identificada da versão; pode ser ambígua/inválida quanto ao conteúdo, sem aceite automático.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-003</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-006</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-E02-M-ED" messageRef="COL01-MSG-M16-M" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="COL01-E02-R" name="Retirada registrada">
+      <bpmn:documentation>M16-R, pedido para P03 apurar.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-004</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-008</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-E02-R-ED" messageRef="COL01-MSG-M16-R" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="COL01-E02-T" name="Prazo de confirmação">
+      <bpmn:documentation>timeDate=prazoConfirmacaoOriginal (5 dias úteis ou menor em emergência). Avaliar silêncio/manifestação registrada até prazo; não resolver.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-005</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-007</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="COL01-E02-T-ED"><bpmn:timeDate xsi:type="bpmn:tFormalExpression">prazoConfirmacaoOriginal</bpmn:timeDate></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="COL01-X-AV04" name="Avaliar manifestação do cliente">
+      <bpmn:documentation>CO verifica identidade, manifestação, versão e prazo, inclusive ausência de resposta; AD registra comunicação. Prazo decisório DC01 aplica-se; se vencido, D04 encaminha pendência.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-006</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-007</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-035</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="COL01-D04" name="Manifestação válida?" default="COL01-SF-027">
+      <bpmn:documentation>Avaliar manifestação do RC e sua validade quanto à versão.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-035</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-024</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-025</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-026</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-027</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="COL01-D05" name="Pode concluir?" default="COL01-SF-029">
+      <bpmn:documentation>Antes de concluir, verificar parecer vigente, relatório íntegro, ausência de execução/compromisso impeditivo ou cancelamento e confirmação RC válida se corretiva. Neste recorte a origem é sempre corretiva, portanto a confirmação expressa válida é obrigatória.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-026</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-028</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-029</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-030</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-031</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="COL01-A07" name="Efetivar conclusão">
+      <bpmn:documentation>Referência a P06-A07: efetivação indivisível da OS, origem e histórico somente se D05 permanece satisfeita e registro confirmado. Caminhos de falha/alteração de guarda pertencem ao P06; fim de resolução desta projeção pressupõe sucesso.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-031</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-009</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="COL01-A11" name="Disponibilizar desfecho">
+      <bpmn:documentation>Disponibilizar desfecho de resolução confirmada, depois de efetivação íntegra de A07. PA05: falha posterior de comunicação não reabre estado confirmado; AD reconcilia comunicação.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-009</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-010</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="COL01-E03" name="Resolução confirmada">
+      <bpmn:documentation>Fim da vista com OS Concluída e solicitação Resolvida, não mera comunicação. Cancelamento não integra o caminho de resolução.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-010</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="COL01-A03" name="Registrar retrabalho">
+      <bpmn:documentation>Referência a P06-A03: registrar Retrabalho, invalidar parecer/aceite afetado e devolver a mesma OS a P03; não criar outra OS.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-025</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-028</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-011</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="COL01-E04" name="Fim com retorno">
+      <bpmn:documentation>OS Retrabalho, não encerrada.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-011</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="COL01-A06" name="Registrar confirmação pendente">
+      <bpmn:documentation>Referência a P06-A06: marcar Pendente de confirmação somente se registro confirmado; informar RC M15-N. Silêncio não resolve.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-027</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-030</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-036</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-012</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="COL01-A10" name="Registrar suspensão">
+      <bpmn:documentation>Registrar/encaminhar impedimento ou retirada a P06-A10; P03 apura quando necessário. Sem resolução nem cancelamento automático. Esta vista termina pendente; eventual cancelamento segue P06-A08/D06/A09, fora deste recorte.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-008</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-024</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-029</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-013</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="COL01-E05" name="Fim pendente">
+      <bpmn:documentation>OS Suspensa ou Pendente de confirmação; sem espera ativa.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-012</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-013</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="COL01-X-T-X-AV04" name="Decisão vencida" attachedToRef="COL01-X-AV04" cancelActivity="true">
+      <bpmn:documentation>timeDate=vencimentoDecisao desta avaliação CO; sem confirmação tácita. cancelActivity=true.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-036</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="COL01-X-T-X-AV04-ED"><bpmn:timeDate xsi:type="bpmn:tFormalExpression">vencimentoDecisao</bpmn:timeDate></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="COL01-SF-001" sourceRef="COL01-E01" targetRef="COL01-A04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-002" sourceRef="COL01-A04" targetRef="COL01-E02">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-003" sourceRef="COL01-E02" targetRef="COL01-E02-M">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-004" sourceRef="COL01-E02" targetRef="COL01-E02-R">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-005" sourceRef="COL01-E02" targetRef="COL01-E02-T">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-006" sourceRef="COL01-E02-M" targetRef="COL01-X-AV04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-007" sourceRef="COL01-E02-T" targetRef="COL01-X-AV04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-008" sourceRef="COL01-E02-R" targetRef="COL01-A10">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-009" sourceRef="COL01-A07" targetRef="COL01-A11">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-010" sourceRef="COL01-A11" targetRef="COL01-E03">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-011" sourceRef="COL01-A03" targetRef="COL01-E04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-012" sourceRef="COL01-A06" targetRef="COL01-E05">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-013" sourceRef="COL01-A10" targetRef="COL01-E05">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-024" name="Retirada expressa ou falha de…" sourceRef="COL01-D04" targetRef="COL01-A10">
+      <bpmn:documentation>G1 — C1: Retirada expressa ou falha de registro da manifestação</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G1 — C1: Retirada expressa ou falha de registro da manifestação</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-025" name="Discordância válida da versão…" sourceRef="COL01-D04" targetRef="COL01-A03">
+      <bpmn:documentation>G2 — C2: Discordância válida da versão vigente</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G2 — C2: Discordância válida da versão vigente</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-026" name="Confirmação expressa válida…" sourceRef="COL01-D04" targetRef="COL01-D05">
+      <bpmn:documentation>G3 — C3: Confirmação expressa válida da versão vigente</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G3 — C3: Confirmação expressa válida da versão vigente</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-027" sourceRef="COL01-D04" targetRef="COL01-A06">
+      <bpmn:documentation>PADRÃO (sem conditionExpression); G4 — C4: Silêncio, invalidade, ambiguidade ou decisão CO vencida</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-028" name="Parecer inválido constatado…" sourceRef="COL01-D05" targetRef="COL01-A03">
+      <bpmn:documentation>G1 — C1: Parecer inválido constatado na guarda final</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G1 — C1: Parecer inválido constatado na guarda final</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-029" sourceRef="COL01-D05" targetRef="COL01-A10">
+      <bpmn:documentation>PADRÃO (sem conditionExpression); G2 — C2: Outro impedimento, retirada, relatório não íntegro ou compromisso/execução impeditivos</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-030" name="Confirmação válida ausente" sourceRef="COL01-D05" targetRef="COL01-A06">
+      <bpmn:documentation>G3 — C3: Confirmação válida ausente</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G3 — C3: Confirmação válida ausente</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-031" name="Parecer vigente, relatório…" sourceRef="COL01-D05" targetRef="COL01-A07">
+      <bpmn:documentation>G4 — C4: Parecer vigente, relatório íntegro, sem impedimento e confirmação expressa válida da versão</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G4 — C4: Parecer vigente, relatório íntegro, sem impedimento e confirmação expressa válida da versão</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-035" sourceRef="COL01-X-AV04" targetRef="COL01-D04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-036" sourceRef="COL01-X-T-X-AV04" targetRef="COL01-A06">
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:process id="COL01-PROC-C" isExecutable="false">
+    <bpmn:laneSet id="COL01-PROC-C-LS">
+      <bpmn:lane id="COL01-LANE-C-RC" name="Representante do cliente">
+        <bpmn:flowNodeRef>COL01-X-C-I</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-AV</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-D</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-M</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-R</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-F</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-TF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-BT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-LI</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-LA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-INN</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-INF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-VER</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COL01-X-C-NF</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="COL01-X-C-I" name="Pedido de confirmação recebido">
+      <bpmn:documentation>M15-P, pedido e versão vigente da OS corretiva.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-014</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-X-C-I-ED" messageRef="COL01-MSG-M15-P" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="COL01-X-C-AV" name="Avaliar resolução da demanda">
+      <bpmn:documentation>Representante do próprio cliente examina o resultado e registra sua manifestação expressa (confirmação, discordância ou retirada); não valida tecnicamente. Pode não se manifestar até prazo.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-014</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-015</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="COL01-X-C-D" name="Qual manifestação?" default="COL01-SF-034">
+      <bpmn:documentation>Classificar manifestação registrada pelo RC antes do prazo; nenhuma saída significa aprovação tácita.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-015</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-032</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-033</bpmn:outgoing>
+      <bpmn:outgoing>COL01-SF-034</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="COL01-X-C-M" name="Enviar confirmação ou discordância">
+      <bpmn:documentation>M16-M, versão, manifestação expressa e identidade; a Integra verifica validade.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-032</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-016</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-X-C-M-ED" messageRef="COL01-MSG-M16-M" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="COL01-X-C-R" name="Enviar retirada">
+      <bpmn:documentation>M16-R, retirada expressa, não resolução.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-033</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-017</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-X-C-R-ED" messageRef="COL01-MSG-M16-R" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:endEvent id="COL01-X-C-F" name="Manifestação enviada">
+      <bpmn:documentation>Fim do episódio de manifestação, sem aguardar obrigatoriamente desfecho.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-016</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-017</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-020</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="COL01-X-C-TF" name="Sem manifestação no prazo">
+      <bpmn:documentation>Fim da oportunidade de resposta no prazo; não implica aceite. Eventual manifestação tardia é episódio externo distinto.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-018</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-034</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="COL01-X-C-BT" name="Prazo de resposta" attachedToRef="COL01-X-C-AV" cancelActivity="true">
+      <bpmn:documentation>timeDate=prazoConfirmacaoOriginal informado no pedido; não encerra possibilidade de manifestação posterior pelo canal previsto. Anexado a COL01-X-C-AV; cancelActivity=true.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-018</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="COL01-X-C-BT-ED"><bpmn:timeDate xsi:type="bpmn:tFormalExpression">prazoConfirmacaoOriginal</bpmn:timeDate></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:startEvent id="COL01-X-C-LI" name="Manifestação fora da espera">
+      <bpmn:documentation>RC decide enviar manifestação tardia ou retirada fora da janela/espera; ação voluntária, sem disparo por silêncio.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-019</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="COL01-X-C-LI-ED"><bpmn:condition xsi:type="bpmn:tFormalExpression">RC decide enviar manifestação tardia ou retirada fora da janela/espera; ação voluntária, sem disparo por silêncio.</bpmn:condition></bpmn:conditionalEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:userTask id="COL01-X-C-LA" name="Registrar manifestação fora do prazo ou espera">
+      <bpmn:documentation>RC registra e envia M16-H com identidade, referência, versão e manifestação fora da espera. Integra registra no original; CO avalia pertinência conforme DC12, sem reativação automática.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-019</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-020</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="COL01-X-C-INN" name="Pendência comunicada">
+      <bpmn:documentation>M15-N; recepção independente da existência de episódio de confirmação ativo.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-021</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-X-C-INN-ED" messageRef="COL01-MSG-M15-N" />
+    </bpmn:startEvent>
+    <bpmn:startEvent id="COL01-X-C-INF" name="Desfecho comunicado">
+      <bpmn:documentation>M15-F: desfecho da resolução; recepção independente de manifestação ativa.</bpmn:documentation>
+      <bpmn:outgoing>COL01-SF-022</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="COL01-X-C-INF-ED" messageRef="COL01-MSG-M15-F" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="COL01-X-C-VER" name="Consultar comunicação do atendimento">
+      <bpmn:documentation>Consultar comunicação de pendência ou desfecho de resolução. Nenhuma resposta obrigatória; a Integra não aguarda leitura.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-021</bpmn:incoming>
+      <bpmn:incoming>COL01-SF-022</bpmn:incoming>
+      <bpmn:outgoing>COL01-SF-023</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="COL01-X-C-NF" name="Comunicação consultada">
+      <bpmn:documentation>Fim do trecho externo de acompanhamento.</bpmn:documentation>
+      <bpmn:incoming>COL01-SF-023</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="COL01-SF-014" sourceRef="COL01-X-C-I" targetRef="COL01-X-C-AV">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-015" sourceRef="COL01-X-C-AV" targetRef="COL01-X-C-D">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-016" sourceRef="COL01-X-C-M" targetRef="COL01-X-C-F">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-017" sourceRef="COL01-X-C-R" targetRef="COL01-X-C-F">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-018" sourceRef="COL01-X-C-BT" targetRef="COL01-X-C-TF">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-019" sourceRef="COL01-X-C-LI" targetRef="COL01-X-C-LA">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-020" sourceRef="COL01-X-C-LA" targetRef="COL01-X-C-F">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-021" sourceRef="COL01-X-C-INN" targetRef="COL01-X-C-VER">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-022" sourceRef="COL01-X-C-INF" targetRef="COL01-X-C-VER">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-023" sourceRef="COL01-X-C-VER" targetRef="COL01-X-C-NF">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-032" name="Manifestação expressa de…" sourceRef="COL01-X-C-D" targetRef="COL01-X-C-M">
+      <bpmn:documentation>G1 — C1: Manifestação expressa de confirmação ou discordância</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G1 — C1: Manifestação expressa de confirmação ou discordância</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-033" name="Retirada expressa" sourceRef="COL01-X-C-D" targetRef="COL01-X-C-R">
+      <bpmn:documentation>G2 — C2: Retirada expressa</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">G2 — C2: Retirada expressa</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="COL01-SF-034" sourceRef="COL01-X-C-D" targetRef="COL01-X-C-TF">
+      <bpmn:documentation>PADRÃO (sem conditionExpression); G3 — C3: Sem manifestação válida enviada até prazo</bpmn:documentation>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="COL01-DIAG">
+    <bpmndi:BPMNPlane id="COL01-PLANE" bpmnElement="COL01-COL">
+      <bpmndi:BPMNShape id="COL01-POOL-I_di" bpmnElement="COL01-POOL-I" isHorizontal="true"><dc:Bounds x="150" y="860" width="2670" height="920" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-LANE-I-CO_di" bpmnElement="COL01-LANE-I-CO" isHorizontal="true"><dc:Bounds x="180" y="860" width="2640" height="200" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-LANE-I-AD_di" bpmnElement="COL01-LANE-I-AD" isHorizontal="true"><dc:Bounds x="180" y="1060" width="2640" height="200" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-LANE-I-SI_di" bpmnElement="COL01-LANE-I-SI" isHorizontal="true"><dc:Bounds x="180" y="1260" width="2640" height="520" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-POOL-C_di" bpmnElement="COL01-POOL-C" isHorizontal="true"><dc:Bounds x="150" y="40" width="2670" height="680" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-LANE-C-RC_di" bpmnElement="COL01-LANE-C-RC" isHorizontal="true"><dc:Bounds x="180" y="40" width="2640" height="680" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E01_di" bpmnElement="COL01-E01"><dc:Bounds x="282" y="1322" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="255" y="1363" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A04_di" bpmnElement="COL01-A04"><dc:Bounds x="490" y="1100" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E02_di" bpmnElement="COL01-E02"><dc:Bounds x="795" y="1315" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="775" y="1370" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E02-M_di" bpmnElement="COL01-E02-M"><dc:Bounds x="1062" y="1322" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="1363" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E02-R_di" bpmnElement="COL01-E02-R"><dc:Bounds x="1062" y="1482" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="1523" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E02-T_di" bpmnElement="COL01-E02-T"><dc:Bounds x="1062" y="1642" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="1683" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-AV04_di" bpmnElement="COL01-X-AV04"><dc:Bounds x="1270" y="900" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-D04_di" bpmnElement="COL01-D04" isMarkerVisible="true"><dc:Bounds x="1575" y="915" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1555" y="970" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-D05_di" bpmnElement="COL01-D05" isMarkerVisible="true"><dc:Bounds x="1835" y="1315" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1815" y="1370" width="90" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A07_di" bpmnElement="COL01-A07"><dc:Bounds x="2050" y="1300" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A11_di" bpmnElement="COL01-A11"><dc:Bounds x="2310" y="1300" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E03_di" bpmnElement="COL01-E03"><dc:Bounds x="2622" y="1322" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2595" y="1363" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A03_di" bpmnElement="COL01-A03"><dc:Bounds x="2050" y="900" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E04_di" bpmnElement="COL01-E04"><dc:Bounds x="2362" y="1482" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2335" y="1523" width="90" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A06_di" bpmnElement="COL01-A06"><dc:Bounds x="2050" y="1460" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-A10_di" bpmnElement="COL01-A10"><dc:Bounds x="2050" y="1620" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-E05_di" bpmnElement="COL01-E05"><dc:Bounds x="2362" y="1642" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2341" y="1683" width="78" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-I_di" bpmnElement="COL01-X-C-I"><dc:Bounds x="282" y="102" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="255" y="50" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-AV_di" bpmnElement="COL01-X-C-AV"><dc:Bounds x="490" y="80" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-D_di" bpmnElement="COL01-X-C-D" isMarkerVisible="true"><dc:Bounds x="795" y="95" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="775" y="150" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-M_di" bpmnElement="COL01-X-C-M"><dc:Bounds x="1062" y="102" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="50" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-R_di" bpmnElement="COL01-X-C-R"><dc:Bounds x="1062" y="262" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="240" width="90" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-F_di" bpmnElement="COL01-X-C-F"><dc:Bounds x="1322" y="262" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1295" y="303" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-TF_di" bpmnElement="COL01-X-C-TF"><dc:Bounds x="1062" y="422" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1035" y="463" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-LI_di" bpmnElement="COL01-X-C-LI"><dc:Bounds x="282" y="262" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="255" y="303" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-LA_di" bpmnElement="COL01-X-C-LA"><dc:Bounds x="490" y="240" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-INN_di" bpmnElement="COL01-X-C-INN"><dc:Bounds x="282" y="422" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="255" y="385" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-INF_di" bpmnElement="COL01-X-C-INF"><dc:Bounds x="282" y="582" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="255" y="545" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-VER_di" bpmnElement="COL01-X-C-VER"><dc:Bounds x="490" y="400" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-NF_di" bpmnElement="COL01-X-C-NF"><dc:Bounds x="802" y="422" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="775" y="463" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-C-BT_di" bpmnElement="COL01-X-C-BT"><dc:Bounds x="582" y="142" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="488" y="164" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COL01-X-T-X-AV04_di" bpmnElement="COL01-X-T-X-AV04"><dc:Bounds x="1362" y="962" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1268" y="984" width="90" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="COL01-SF-001_di" bpmnElement="COL01-SF-001"><di:waypoint x="318" y="1340" /><di:waypoint x="480" y="1340" /><di:waypoint x="480" y="1140" /><di:waypoint x="490" y="1140" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-002_di" bpmnElement="COL01-SF-002"><di:waypoint x="630" y="1140" /><di:waypoint x="780" y="1140" /><di:waypoint x="780" y="1340" /><di:waypoint x="795" y="1340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-003_di" bpmnElement="COL01-SF-003"><di:waypoint x="845" y="1340" /><di:waypoint x="1062" y="1340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-004_di" bpmnElement="COL01-SF-004"><di:waypoint x="845" y="1340" /><di:waypoint x="860" y="1340" /><di:waypoint x="860" y="1300" /><di:waypoint x="1020" y="1300" /><di:waypoint x="1020" y="1500" /><di:waypoint x="1062" y="1500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-005_di" bpmnElement="COL01-SF-005"><di:waypoint x="820" y="1315" /><di:waypoint x="820" y="1300" /><di:waypoint x="740" y="1300" /><di:waypoint x="740" y="1660" /><di:waypoint x="1062" y="1660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-006_di" bpmnElement="COL01-SF-006"><di:waypoint x="1098" y="1340" /><di:waypoint x="1240" y="1340" /><di:waypoint x="1240" y="940" /><di:waypoint x="1270" y="940" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-007_di" bpmnElement="COL01-SF-007"><di:waypoint x="1098" y="1660" /><di:waypoint x="1200" y="1660" /><di:waypoint x="1200" y="900" /><di:waypoint x="1260" y="900" /><di:waypoint x="1260" y="940" /><di:waypoint x="1270" y="940" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-008_di" bpmnElement="COL01-SF-008"><di:waypoint x="1098" y="1500" /><di:waypoint x="1520" y="1500" /><di:waypoint x="1520" y="1700" /><di:waypoint x="2040" y="1700" /><di:waypoint x="2040" y="1660" /><di:waypoint x="2050" y="1660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-009_di" bpmnElement="COL01-SF-009"><di:waypoint x="2190" y="1340" /><di:waypoint x="2310" y="1340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-010_di" bpmnElement="COL01-SF-010"><di:waypoint x="2450" y="1340" /><di:waypoint x="2622" y="1340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-011_di" bpmnElement="COL01-SF-011"><di:waypoint x="2190" y="940" /><di:waypoint x="2300" y="940" /><di:waypoint x="2300" y="1460" /><di:waypoint x="2340" y="1460" /><di:waypoint x="2340" y="1500" /><di:waypoint x="2362" y="1500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-012_di" bpmnElement="COL01-SF-012"><di:waypoint x="2190" y="1500" /><di:waypoint x="2320" y="1500" /><di:waypoint x="2320" y="1620" /><di:waypoint x="2340" y="1620" /><di:waypoint x="2340" y="1660" /><di:waypoint x="2362" y="1660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-013_di" bpmnElement="COL01-SF-013"><di:waypoint x="2190" y="1660" /><di:waypoint x="2362" y="1660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-014_di" bpmnElement="COL01-SF-014"><di:waypoint x="318" y="120" /><di:waypoint x="490" y="120" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-015_di" bpmnElement="COL01-SF-015"><di:waypoint x="630" y="120" /><di:waypoint x="795" y="120" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-016_di" bpmnElement="COL01-SF-016"><di:waypoint x="1098" y="120" /><di:waypoint x="1300" y="120" /><di:waypoint x="1300" y="280" /><di:waypoint x="1322" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-017_di" bpmnElement="COL01-SF-017"><di:waypoint x="1098" y="280" /><di:waypoint x="1322" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-018_di" bpmnElement="COL01-SF-018"><di:waypoint x="600" y="178" /><di:waypoint x="600" y="220" /><di:waypoint x="980" y="220" /><di:waypoint x="980" y="440" /><di:waypoint x="1062" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-019_di" bpmnElement="COL01-SF-019"><di:waypoint x="318" y="280" /><di:waypoint x="490" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-020_di" bpmnElement="COL01-SF-020"><di:waypoint x="630" y="280" /><di:waypoint x="940" y="280" /><di:waypoint x="940" y="180" /><di:waypoint x="1340" y="180" /><di:waypoint x="1340" y="262" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-021_di" bpmnElement="COL01-SF-021"><di:waypoint x="318" y="440" /><di:waypoint x="490" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-022_di" bpmnElement="COL01-SF-022"><di:waypoint x="318" y="600" /><di:waypoint x="480" y="600" /><di:waypoint x="480" y="440" /><di:waypoint x="490" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-023_di" bpmnElement="COL01-SF-023"><di:waypoint x="630" y="440" /><di:waypoint x="802" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-024_di" bpmnElement="COL01-SF-024"><di:waypoint x="1600" y="915" /><di:waypoint x="1600" y="880" /><di:waypoint x="1680" y="880" /><di:waypoint x="1680" y="1600" /><di:waypoint x="2120" y="1600" /><di:waypoint x="2120" y="1620" /><bpmndi:BPMNLabel><dc:Bounds x="1585" y="1006" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-025_di" bpmnElement="COL01-SF-025"><di:waypoint x="1625" y="940" /><di:waypoint x="2050" y="940" /><bpmndi:BPMNLabel><dc:Bounds x="1771" y="889" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-026_di" bpmnElement="COL01-SF-026"><di:waypoint x="1625" y="940" /><di:waypoint x="1640" y="940" /><di:waypoint x="1640" y="900" /><di:waypoint x="1760" y="900" /><di:waypoint x="1760" y="1340" /><di:waypoint x="1835" y="1340" /><bpmndi:BPMNLabel><dc:Bounds x="1765" y="946" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-027_di" bpmnElement="COL01-SF-027"><di:waypoint x="1600" y="915" /><di:waypoint x="1600" y="900" /><di:waypoint x="1540" y="900" /><di:waypoint x="1540" y="1500" /><di:waypoint x="2050" y="1500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-028_di" bpmnElement="COL01-SF-028"><di:waypoint x="1860" y="1315" /><di:waypoint x="1860" y="980" /><di:waypoint x="2040" y="980" /><di:waypoint x="2040" y="940" /><di:waypoint x="2050" y="940" /><bpmndi:BPMNLabel><dc:Bounds x="1865" y="1246" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-029_di" bpmnElement="COL01-SF-029"><di:waypoint x="1860" y="1315" /><di:waypoint x="1860" y="1300" /><di:waypoint x="1800" y="1300" /><di:waypoint x="1800" y="1660" /><di:waypoint x="2050" y="1660" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-030_di" bpmnElement="COL01-SF-030"><di:waypoint x="1885" y="1340" /><di:waypoint x="1900" y="1340" /><di:waypoint x="1900" y="1300" /><di:waypoint x="2040" y="1300" /><di:waypoint x="2040" y="1500" /><di:waypoint x="2050" y="1500" /><bpmndi:BPMNLabel><dc:Bounds x="1906" y="1305" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-031_di" bpmnElement="COL01-SF-031"><di:waypoint x="1885" y="1340" /><di:waypoint x="2050" y="1340" /><bpmndi:BPMNLabel><dc:Bounds x="1911" y="1345" width="90" height="47" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-032_di" bpmnElement="COL01-SF-032"><di:waypoint x="845" y="120" /><di:waypoint x="1062" y="120" /><bpmndi:BPMNLabel><dc:Bounds x="871" y="84" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-033_di" bpmnElement="COL01-SF-033"><di:waypoint x="845" y="120" /><di:waypoint x="860" y="120" /><di:waypoint x="860" y="80" /><di:waypoint x="1020" y="80" /><di:waypoint x="1020" y="280" /><di:waypoint x="1062" y="280" /><bpmndi:BPMNLabel><dc:Bounds x="866" y="44" width="90" height="32" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-034_di" bpmnElement="COL01-SF-034"><di:waypoint x="820" y="95" /><di:waypoint x="820" y="80" /><di:waypoint x="760" y="80" /><di:waypoint x="760" y="400" /><di:waypoint x="1040" y="400" /><di:waypoint x="1040" y="440" /><di:waypoint x="1062" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-035_di" bpmnElement="COL01-SF-035"><di:waypoint x="1410" y="940" /><di:waypoint x="1575" y="940" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-SF-036_di" bpmnElement="COL01-SF-036"><di:waypoint x="1380" y="998" /><di:waypoint x="1380" y="1440" /><di:waypoint x="2120" y="1440" /><di:waypoint x="2120" y="1460" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-001_di" bpmnElement="COL01-MF-001"><di:waypoint x="530" y="1100" /><di:waypoint x="530" y="1080" /><di:waypoint x="520" y="1080" /><di:waypoint x="520" y="640" /><di:waypoint x="240" y="640" /><di:waypoint x="240" y="160" /><di:waypoint x="300" y="160" /><di:waypoint x="300" y="138" /><bpmndi:BPMNLabel><dc:Bounds x="258" y="165" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-002_di" bpmnElement="COL01-MF-002"><di:waypoint x="2090" y="1460" /><di:waypoint x="2090" y="1440" /><di:waypoint x="2080" y="1440" /><di:waypoint x="2080" y="1400" /><di:waypoint x="2200" y="1400" /><di:waypoint x="2200" y="540" /><di:waypoint x="360" y="540" /><di:waypoint x="360" y="480" /><di:waypoint x="300" y="480" /><di:waypoint x="300" y="458" /><bpmndi:BPMNLabel><dc:Bounds x="306" y="485" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-004_di" bpmnElement="COL01-MF-004"><di:waypoint x="2370" y="1300" /><di:waypoint x="2370" y="1280" /><di:waypoint x="2360" y="1280" /><di:waypoint x="2360" y="680" /><di:waypoint x="300" y="680" /><di:waypoint x="300" y="618" /><bpmndi:BPMNLabel><dc:Bounds x="305" y="648" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-005_di" bpmnElement="COL01-MF-005"><di:waypoint x="1080" y="138" /><di:waypoint x="1080" y="220" /><di:waypoint x="1140" y="220" /><di:waypoint x="1140" y="1300" /><di:waypoint x="1080" y="1300" /><di:waypoint x="1080" y="1322" /><bpmndi:BPMNLabel><dc:Bounds x="1086" y="1279" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-006_di" bpmnElement="COL01-MF-006"><di:waypoint x="1080" y="298" /><di:waypoint x="1080" y="360" /><di:waypoint x="940" y="360" /><di:waypoint x="940" y="1460" /><di:waypoint x="1080" y="1460" /><di:waypoint x="1080" y="1482" /><bpmndi:BPMNLabel><dc:Bounds x="1038" y="1439" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="COL01-MF-007_di" bpmnElement="COL01-MF-007"><di:waypoint x="530" y="320" /><di:waypoint x="530" y="340" /><di:waypoint x="520" y="340" /><di:waypoint x="520" y="380" /><di:waypoint x="640" y="380" /><di:waypoint x="640" y="860" /><di:waypoint x="620" y="860" /><bpmndi:BPMNLabel><dc:Bounds x="645" y="837" width="36" height="17" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
