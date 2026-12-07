@@ -1,0 +1,18 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários e backups de editores/Office
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+
+# Ambientes locais e artefatos fora da entrega pública
+.vscode/
+.idea/
+_contexto/
+*.zip
