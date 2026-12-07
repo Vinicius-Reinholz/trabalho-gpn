@@ -1,0 +1,6316 @@
+{
+  "COL01": {
+    "modelo": "COL01",
+    "arquivo": "processos/COL01_Colaboracao_Validacao.bpmn",
+    "contagens": {
+      "nos": 32,
+      "sequencias": 36,
+      "mensagens": 6,
+      "inicios": 5,
+      "fins": 6,
+      "bordas": 2,
+      "associacoes_dados": 0,
+      "shapes": 38,
+      "edges": 42
+    },
+    "catalogo": {
+      "nos": 32,
+      "sequencias": 36,
+      "mensagens": 6
+    },
+    "tipos": {
+      "boundaryEvent": 2,
+      "endEvent": 6,
+      "eventBasedGateway": 1,
+      "exclusiveGateway": 3,
+      "intermediateCatchEvent": 3,
+      "intermediateThrowEvent": 2,
+      "serviceTask": 4,
+      "startEvent": 5,
+      "userTask": 6
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [
+      "associação de dados ausente: COL01-DA-001",
+      "associação de dados ausente: COL01-DA-002",
+      "elemento de dados ausente: COL01-DATA-REF",
+      "elemento de dados ausente: COL01-DATA-STORE"
+    ],
+    "nos": {
+      "COL01-E01": {
+        "nome": "Parecer favorável vigente",
+        "tipo": "startEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-A04": {
+        "nome": "Solicitar confirmação",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E02": {
+        "nome": "Aguardar confirmação",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E02-M": {
+        "nome": "Confirmação ou discordância",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E02-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E02-T": {
+        "nome": "Prazo de confirmação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-AV04": {
+        "nome": "Avaliar manifestação do cliente",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-D04": {
+        "nome": "Manifestação válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "COL01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "COL01-SF-027"
+      },
+      "COL01-D05": {
+        "nome": "Pode concluir?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "COL01-SF-029"
+      },
+      "COL01-A07": {
+        "nome": "Efetivar conclusão",
+        "tipo": "serviceTask",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-A11": {
+        "nome": "Disponibilizar desfecho",
+        "tipo": "serviceTask",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E03": {
+        "nome": "Resolução confirmada",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-A03": {
+        "nome": "Registrar retrabalho",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E04": {
+        "nome": "Fim com retorno",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-A06": {
+        "nome": "Registrar confirmação pendente",
+        "tipo": "serviceTask",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-A10": {
+        "nome": "Registrar suspensão",
+        "tipo": "serviceTask",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-E05": {
+        "nome": "Fim pendente",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-T-X-AV04": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "COL01-LANE-I-CO"
+        ],
+        "anexado": "COL01-X-AV04",
+        "padrao": null
+      },
+      "COL01-X-C-I": {
+        "nome": "Pedido de confirmação recebido",
+        "tipo": "startEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-AV": {
+        "nome": "Avaliar resolução da demanda",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-D": {
+        "nome": "Qual manifestação?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": "COL01-SF-034"
+      },
+      "COL01-X-C-M": {
+        "nome": "Enviar confirmação ou discordância",
+        "tipo": "intermediateThrowEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-R": {
+        "nome": "Enviar retirada",
+        "tipo": "intermediateThrowEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-F": {
+        "nome": "Manifestação enviada",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-TF": {
+        "nome": "Sem manifestação no prazo",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-BT": {
+        "nome": "Prazo de resposta",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": "COL01-X-C-AV",
+        "padrao": null
+      },
+      "COL01-X-C-LI": {
+        "nome": "Manifestação fora da espera",
+        "tipo": "startEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-LA": {
+        "nome": "Registrar manifestação fora do prazo ou espera",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-INN": {
+        "nome": "Pendência comunicada",
+        "tipo": "startEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-INF": {
+        "nome": "Desfecho comunicado",
+        "tipo": "startEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-VER": {
+        "nome": "Consultar comunicação do atendimento",
+        "tipo": "userTask",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "COL01-X-C-NF": {
+        "nome": "Comunicação consultada",
+        "tipo": "endEvent",
+        "raia": [
+          "COL01-LANE-C-RC"
+        ],
+        "anexado": null,
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "COL01-SF-001": {
+        "origem": "COL01-E01",
+        "destino": "COL01-A04",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-002": {
+        "origem": "COL01-A04",
+        "destino": "COL01-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-003": {
+        "origem": "COL01-E02",
+        "destino": "COL01-E02-M",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-004": {
+        "origem": "COL01-E02",
+        "destino": "COL01-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-005": {
+        "origem": "COL01-E02",
+        "destino": "COL01-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-006": {
+        "origem": "COL01-E02-M",
+        "destino": "COL01-X-AV04",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-007": {
+        "origem": "COL01-E02-T",
+        "destino": "COL01-X-AV04",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-008": {
+        "origem": "COL01-E02-R",
+        "destino": "COL01-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-009": {
+        "origem": "COL01-A07",
+        "destino": "COL01-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-010": {
+        "origem": "COL01-A11",
+        "destino": "COL01-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-011": {
+        "origem": "COL01-A03",
+        "destino": "COL01-E04",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-012": {
+        "origem": "COL01-A06",
+        "destino": "COL01-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-013": {
+        "origem": "COL01-A10",
+        "destino": "COL01-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-024": {
+        "origem": "COL01-D04",
+        "destino": "COL01-A10",
+        "condicao": "G1 — C1: Retirada expressa ou falha de registro da manifestação",
+        "nome": "Retirada expressa ou falha de…"
+      },
+      "COL01-SF-025": {
+        "origem": "COL01-D04",
+        "destino": "COL01-A03",
+        "condicao": "G2 — C2: Discordância válida da versão vigente",
+        "nome": "Discordância válida da versão…"
+      },
+      "COL01-SF-026": {
+        "origem": "COL01-D04",
+        "destino": "COL01-D05",
+        "condicao": "G3 — C3: Confirmação expressa válida da versão vigente",
+        "nome": "Confirmação expressa válida…"
+      },
+      "COL01-SF-027": {
+        "origem": "COL01-D04",
+        "destino": "COL01-A06",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-028": {
+        "origem": "COL01-D05",
+        "destino": "COL01-A03",
+        "condicao": "G1 — C1: Parecer inválido constatado na guarda final",
+        "nome": "Parecer inválido constatado…"
+      },
+      "COL01-SF-029": {
+        "origem": "COL01-D05",
+        "destino": "COL01-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-030": {
+        "origem": "COL01-D05",
+        "destino": "COL01-A06",
+        "condicao": "G3 — C3: Confirmação válida ausente",
+        "nome": "Confirmação válida ausente"
+      },
+      "COL01-SF-031": {
+        "origem": "COL01-D05",
+        "destino": "COL01-A07",
+        "condicao": "G4 — C4: Parecer vigente, relatório íntegro, sem impedimento e confirmação expressa válida da versão",
+        "nome": "Parecer vigente, relatório…"
+      },
+      "COL01-SF-035": {
+        "origem": "COL01-X-AV04",
+        "destino": "COL01-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-036": {
+        "origem": "COL01-X-T-X-AV04",
+        "destino": "COL01-A06",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-014": {
+        "origem": "COL01-X-C-I",
+        "destino": "COL01-X-C-AV",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-015": {
+        "origem": "COL01-X-C-AV",
+        "destino": "COL01-X-C-D",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-016": {
+        "origem": "COL01-X-C-M",
+        "destino": "COL01-X-C-F",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-017": {
+        "origem": "COL01-X-C-R",
+        "destino": "COL01-X-C-F",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-018": {
+        "origem": "COL01-X-C-BT",
+        "destino": "COL01-X-C-TF",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-019": {
+        "origem": "COL01-X-C-LI",
+        "destino": "COL01-X-C-LA",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-020": {
+        "origem": "COL01-X-C-LA",
+        "destino": "COL01-X-C-F",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-021": {
+        "origem": "COL01-X-C-INN",
+        "destino": "COL01-X-C-VER",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-022": {
+        "origem": "COL01-X-C-INF",
+        "destino": "COL01-X-C-VER",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-023": {
+        "origem": "COL01-X-C-VER",
+        "destino": "COL01-X-C-NF",
+        "condicao": null,
+        "nome": null
+      },
+      "COL01-SF-032": {
+        "origem": "COL01-X-C-D",
+        "destino": "COL01-X-C-M",
+        "condicao": "G1 — C1: Manifestação expressa de confirmação ou discordância",
+        "nome": "Manifestação expressa de…"
+      },
+      "COL01-SF-033": {
+        "origem": "COL01-X-C-D",
+        "destino": "COL01-X-C-R",
+        "condicao": "G2 — C2: Retirada expressa",
+        "nome": "Retirada expressa"
+      },
+      "COL01-SF-034": {
+        "origem": "COL01-X-C-D",
+        "destino": "COL01-X-C-TF",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "COL01-MF-001": {
+        "origem": "COL01-A04",
+        "destino": "COL01-X-C-I",
+        "ref": null
+      },
+      "COL01-MF-002": {
+        "origem": "COL01-A06",
+        "destino": "COL01-X-C-INN",
+        "ref": null
+      },
+      "COL01-MF-004": {
+        "origem": "COL01-A11",
+        "destino": "COL01-X-C-INF",
+        "ref": null
+      },
+      "COL01-MF-005": {
+        "origem": "COL01-X-C-M",
+        "destino": "COL01-E02-M",
+        "ref": null
+      },
+      "COL01-MF-006": {
+        "origem": "COL01-X-C-R",
+        "destino": "COL01-E02-R",
+        "ref": null
+      },
+      "COL01-MF-007": {
+        "origem": "COL01-X-C-LA",
+        "destino": "COL01-POOL-I",
+        "ref": null
+      }
+    }
+  },
+  "P01": {
+    "modelo": "P01",
+    "arquivo": "processos/P01_Atendimento_de_Solicitacoes.bpmn",
+    "contagens": {
+      "nos": 27,
+      "sequencias": 36,
+      "mensagens": 7,
+      "inicios": 2,
+      "fins": 2,
+      "bordas": 7,
+      "associacoes_dados": 3,
+      "shapes": 33,
+      "edges": 46
+    },
+    "catalogo": {
+      "nos": 27,
+      "sequencias": 36,
+      "mensagens": 7
+    },
+    "tipos": {
+      "boundaryEvent": 7,
+      "endEvent": 2,
+      "eventBasedGateway": 1,
+      "exclusiveGateway": 2,
+      "intermediateCatchEvent": 4,
+      "serviceTask": 4,
+      "startEvent": 2,
+      "userTask": 5
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P01-E01": {
+        "nome": "Demanda recebida",
+        "tipo": "startEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A02": {
+        "nome": "Registrar solicitação",
+        "tipo": "serviceTask",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A03": {
+        "nome": "Avaliar solicitação",
+        "tipo": "userTask",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-D01": {
+        "nome": "Qual a decisão?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P01-SF-004"
+      },
+      "P01-A04": {
+        "nome": "Solicitar complemento",
+        "tipo": "userTask",
+        "raia": [
+          "P01-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E02": {
+        "nome": "Aguardar complemento",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A07": {
+        "nome": "Registrar rejeição",
+        "tipo": "userTask",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A08": {
+        "nome": "Vincular duplicidade",
+        "tipo": "userTask",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A09": {
+        "nome": "Gerar OS única",
+        "tipo": "serviceTask",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A10": {
+        "nome": "Registrar retirada",
+        "tipo": "userTask",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-A11": {
+        "nome": "Disponibilizar decisão",
+        "tipo": "serviceTask",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E03": {
+        "nome": "Decisão registrada",
+        "tipo": "endEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E04": {
+        "nome": "Fim pendente",
+        "tipo": "endEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-X-I": {
+        "nome": "Retomada autorizada",
+        "tipo": "startEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E02-M": {
+        "nome": "Complemento registrado",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E02-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-E02-T": {
+        "nome": "Prazo de complemento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-X-D10": {
+        "nome": "Existe OS?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P01-SF-029"
+      },
+      "P01-X-PEND": {
+        "nome": "Registrar impedimento do protocolo",
+        "tipo": "serviceTask",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P01-X-F-X-PEND": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": "P01-X-PEND",
+        "padrao": null
+      },
+      "P01-X-T-A03": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": "P01-A03",
+        "padrao": null
+      },
+      "P01-X-R-A02": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": "P01-A02",
+        "padrao": null
+      },
+      "P01-X-R-A04": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-AD"
+        ],
+        "anexado": "P01-A04",
+        "padrao": null
+      },
+      "P01-X-R-A07": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": "P01-A07",
+        "padrao": null
+      },
+      "P01-X-R-A08": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-CO"
+        ],
+        "anexado": "P01-A08",
+        "padrao": null
+      },
+      "P01-X-R-A09": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": "P01-A09",
+        "padrao": null
+      },
+      "P01-E02-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P01-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P01-SF-001": {
+        "origem": "P01-E01",
+        "destino": "P01-A02",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-002": {
+        "origem": "P01-A02",
+        "destino": "P01-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-003": {
+        "origem": "P01-A03",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-004": {
+        "origem": "P01-D01",
+        "destino": "P01-X-PEND",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-005": {
+        "origem": "P01-D01",
+        "destino": "P01-A10",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint; OU 1 retirada registrada (com ou sem OS; A10 distingue)",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P01-SF-006": {
+        "origem": "P01-D01",
+        "destino": "P01-A07",
+        "condicao": "G3 OU G6 — C3: 2 inelegibilidade comprovada ou improcedência | C6: 5 insuficiente e prazo esgotado",
+        "nome": "inelegibilidade comprovada ou… / …"
+      },
+      "P01-SF-007": {
+        "origem": "P01-D01",
+        "destino": "P01-A04",
+        "condicao": "G4 — C4: 3 insuficiente e complemento ainda não solicitado",
+        "nome": "insuficiente e complemento…"
+      },
+      "P01-SF-008": {
+        "origem": "P01-D01",
+        "destino": "P01-E02",
+        "condicao": "G5 — C5: 4 insuficiente, já solicitado, prazo ainda aberto",
+        "nome": "insuficiente, já solicitado,…"
+      },
+      "P01-SF-009": {
+        "origem": "P01-D01",
+        "destino": "P01-A08",
+        "condicao": "G7 — C7: 6 Recebida, mesma falha aberta confirmada",
+        "nome": "Recebida, mesma falha aberta…"
+      },
+      "P01-SF-010": {
+        "origem": "P01-D01",
+        "destino": "P01-A09",
+        "condicao": "G8 — C8: 7 Recebida, elegível, pertinente, aprovação CO e responsável",
+        "nome": "Recebida, elegível,…"
+      },
+      "P01-SF-011": {
+        "origem": "P01-A04",
+        "destino": "P01-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-012": {
+        "origem": "P01-E02",
+        "destino": "P01-E02-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-013": {
+        "origem": "P01-E02",
+        "destino": "P01-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-014": {
+        "origem": "P01-E02",
+        "destino": "P01-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-015": {
+        "origem": "P01-E02",
+        "destino": "P01-E02-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-016": {
+        "origem": "P01-A07",
+        "destino": "P01-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-017": {
+        "origem": "P01-A08",
+        "destino": "P01-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-018": {
+        "origem": "P01-A09",
+        "destino": "P01-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-019": {
+        "origem": "P01-A10",
+        "destino": "P01-X-D10",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-020": {
+        "origem": "P01-A11",
+        "destino": "P01-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-024": {
+        "origem": "P01-E02-M",
+        "destino": "P01-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-025": {
+        "origem": "P01-E02-R",
+        "destino": "P01-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-026": {
+        "origem": "P01-E02-T",
+        "destino": "P01-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-027": {
+        "origem": "P01-X-D10",
+        "destino": "P01-X-PEND",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados)",
+        "nome": "Falha de registro"
+      },
+      "P01-SF-028": {
+        "origem": "P01-X-D10",
+        "destino": "P01-E03",
+        "condicao": "G2 — C2: OS existente: pedido registrado para P03, sem cancelar solicitação",
+        "nome": "OS existente: pedido…"
+      },
+      "P01-SF-029": {
+        "origem": "P01-X-D10",
+        "destino": "P01-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-030": {
+        "origem": "P01-X-PEND",
+        "destino": "P01-E04",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-039": {
+        "origem": "P01-X-T-A03",
+        "destino": "P01-X-PEND",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-041": {
+        "origem": "P01-X-R-A02",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-042": {
+        "origem": "P01-X-R-A04",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-043": {
+        "origem": "P01-X-R-A07",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-044": {
+        "origem": "P01-X-R-A08",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-045": {
+        "origem": "P01-X-R-A09",
+        "destino": "P01-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-046": {
+        "origem": "P01-E02-F",
+        "destino": "P01-X-PEND",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-047": {
+        "origem": "P01-X-I",
+        "destino": "P01-A02",
+        "condicao": null,
+        "nome": null
+      },
+      "P01-SF-048": {
+        "origem": "P01-X-F-X-PEND",
+        "destino": "P01-E04",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P01-MF-001": {
+        "origem": "P01-POOL-C",
+        "destino": "P01-E01",
+        "ref": null
+      },
+      "P01-MF-002": {
+        "origem": "P01-A04",
+        "destino": "P01-POOL-C",
+        "ref": null
+      },
+      "P01-MF-003": {
+        "origem": "P01-POOL-C",
+        "destino": "P01-E02-M",
+        "ref": null
+      },
+      "P01-MF-004": {
+        "origem": "P01-POOL-C",
+        "destino": "P01-E02-R",
+        "ref": null
+      },
+      "P01-MF-005": {
+        "origem": "P01-POOL-C",
+        "destino": "P01-POOL-I",
+        "ref": null
+      },
+      "P01-MF-006": {
+        "origem": "P01-A11",
+        "destino": "P01-POOL-C",
+        "ref": null
+      },
+      "P01-MF-007": {
+        "origem": "P01-A03",
+        "destino": "P01-POOL-C",
+        "ref": null
+      }
+    }
+  },
+  "P02": {
+    "modelo": "P02",
+    "arquivo": "processos/P02_Manutencao_Preventiva.bpmn",
+    "contagens": {
+      "nos": 35,
+      "sequencias": 52,
+      "mensagens": 9,
+      "inicios": 2,
+      "fins": 3,
+      "bordas": 9,
+      "associacoes_dados": 3,
+      "shapes": 41,
+      "edges": 64
+    },
+    "catalogo": {
+      "nos": 35,
+      "sequencias": 52,
+      "mensagens": 9
+    },
+    "tipos": {
+      "boundaryEvent": 9,
+      "endEvent": 3,
+      "eventBasedGateway": 1,
+      "exclusiveGateway": 5,
+      "intermediateCatchEvent": 4,
+      "serviceTask": 4,
+      "startEvent": 2,
+      "userTask": 7
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P02-E01": {
+        "nome": "Revisão ou retomada autorizada",
+        "tipo": "startEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A01": {
+        "nome": "Conferir plano e ciclo",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-D01": {
+        "nome": "Situação da ocorrência?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P02-SF-008"
+      },
+      "P02-A02": {
+        "nome": "Definir plano preventivo",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A03": {
+        "nome": "Calcular ocorrência",
+        "tipo": "serviceTask",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A04": {
+        "nome": "Avaliar agenda e acesso",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-E04": {
+        "nome": "Aguardar acesso",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-D03": {
+        "nome": "Programar ou liberar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P02-SF-016"
+      },
+      "P02-A06": {
+        "nome": "Reprogramar ocorrência",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A05": {
+        "nome": "Registrar programação",
+        "tipo": "serviceTask",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A07": {
+        "nome": "Justificar não programação",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A08": {
+        "nome": "Encaminhar ajuste à OS",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A09": {
+        "nome": "Registrar pendência",
+        "tipo": "serviceTask",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-A11": {
+        "nome": "Liberar OS preventiva",
+        "tipo": "serviceTask",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-E02": {
+        "nome": "Ocorrência programada",
+        "tipo": "endEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-E03": {
+        "nome": "Episódio encerrado",
+        "tipo": "endEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-X-I-T": {
+        "nome": "Data de liberação",
+        "tipo": "startEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-X-D03": {
+        "nome": "OS já vinculada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P02-SF-032"
+      },
+      "P02-X-D04": {
+        "nome": "Precisa resposta?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P02-SF-033"
+      },
+      "P02-E04-M": {
+        "nome": "Resposta registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-E04-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-E04-T": {
+        "nome": "Prazo de acesso",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-X-RD": {
+        "nome": "OS vinculada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P02-SF-046"
+      },
+      "P02-X-OC": {
+        "nome": "Preservar evidência e sinalizar falha",
+        "tipo": "userTask",
+        "raia": [
+          "P02-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-X-FIM": {
+        "nome": "Fim sem registro confirmado",
+        "tipo": "endEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P02-X-F-A07": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A07",
+        "padrao": null
+      },
+      "P02-X-F-A08": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A08",
+        "padrao": null
+      },
+      "P02-X-F-A09": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": "P02-A09",
+        "padrao": null
+      },
+      "P02-X-T-A01": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A01",
+        "padrao": null
+      },
+      "P02-X-T-A02": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A02",
+        "padrao": null
+      },
+      "P02-X-T-A04": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A04",
+        "padrao": null
+      },
+      "P02-X-R-A02": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-CO"
+        ],
+        "anexado": "P02-A02",
+        "padrao": null
+      },
+      "P02-X-R-A05": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": "P02-A05",
+        "padrao": null
+      },
+      "P02-X-R-A11": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": "P02-A11",
+        "padrao": null
+      },
+      "P02-E04-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P02-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P02-SF-001": {
+        "origem": "P02-E01",
+        "destino": "P02-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-002": {
+        "origem": "P02-A01",
+        "destino": "P02-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-003": {
+        "origem": "P02-D01",
+        "destino": "P02-A09",
+        "condicao": "G1 OU G5 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) | C5: 3 ciclo equivalente anterior aberto",
+        "nome": "Falha de registro / …"
+      },
+      "P02-SF-004": {
+        "origem": "P02-D01",
+        "destino": "P02-X-RD",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P02-SF-005": {
+        "origem": "P02-D01",
+        "destino": "P02-A08",
+        "condicao": "G3 — C3: 1 OS existente",
+        "nome": "OS existente"
+      },
+      "P02-SF-006": {
+        "origem": "P02-D01",
+        "destino": "P02-A07",
+        "condicao": "G4 — C4: 2 sem OS, inelegível ou retirada",
+        "nome": "sem OS, inelegível ou retirada"
+      },
+      "P02-SF-007": {
+        "origem": "P02-D01",
+        "destino": "P02-A02",
+        "condicao": "G6 — C6: 4 plano inexistente/revisão necessária",
+        "nome": "plano inexistente/revisão…"
+      },
+      "P02-SF-008": {
+        "origem": "P02-D01",
+        "destino": "P02-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-009": {
+        "origem": "P02-A02",
+        "destino": "P02-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-010": {
+        "origem": "P02-A03",
+        "destino": "P02-X-D03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-011": {
+        "origem": "P02-A04",
+        "destino": "P02-X-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-012": {
+        "origem": "P02-E04",
+        "destino": "P02-E04-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-013": {
+        "origem": "P02-E04",
+        "destino": "P02-E04-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-014": {
+        "origem": "P02-E04",
+        "destino": "P02-E04-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-015": {
+        "origem": "P02-E04",
+        "destino": "P02-E04-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-016": {
+        "origem": "P02-D03",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-017": {
+        "origem": "P02-D03",
+        "destino": "P02-X-RD",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P02-SF-018": {
+        "origem": "P02-D03",
+        "destino": "P02-A07",
+        "condicao": "G3 — C3: 1 impedimento definitivo/retirada sem OS",
+        "nome": "impedimento…"
+      },
+      "P02-SF-019": {
+        "origem": "P02-D03",
+        "destino": "P02-A06",
+        "condicao": "G5 — C5: 3 nova data viável necessária e ainda não registrada para a revisão atual",
+        "nome": "nova data viável necessária e…"
+      },
+      "P02-SF-020": {
+        "origem": "P02-D03",
+        "destino": "P02-A05",
+        "condicao": "G6 — C6: 4 condições satisfeitas e janela futura",
+        "nome": "condições satisfeitas e…"
+      },
+      "P02-SF-021": {
+        "origem": "P02-D03",
+        "destino": "P02-A11",
+        "condicao": "G7 — C7: 5 condições satisfeitas e janela atual",
+        "nome": "condições satisfeitas e…"
+      },
+      "P02-SF-023": {
+        "origem": "P02-A05",
+        "destino": "P02-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-024": {
+        "origem": "P02-A07",
+        "destino": "P02-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-025": {
+        "origem": "P02-A08",
+        "destino": "P02-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-026": {
+        "origem": "P02-A09",
+        "destino": "P02-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-027": {
+        "origem": "P02-A11",
+        "destino": "P02-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-028": {
+        "origem": "P02-X-I-T",
+        "destino": "P02-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-029": {
+        "origem": "P02-X-D03",
+        "destino": "P02-A09",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados)",
+        "nome": "Falha de registro"
+      },
+      "P02-SF-030": {
+        "origem": "P02-X-D03",
+        "destino": "P02-X-RD",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P02-SF-031": {
+        "origem": "P02-X-D03",
+        "destino": "P02-A08",
+        "condicao": "G3 — C3: OS existente",
+        "nome": "OS existente"
+      },
+      "P02-SF-032": {
+        "origem": "P02-X-D03",
+        "destino": "P02-A04",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-033": {
+        "origem": "P02-X-D04",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-034": {
+        "origem": "P02-X-D04",
+        "destino": "P02-X-RD",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P02-SF-035": {
+        "origem": "P02-X-D04",
+        "destino": "P02-E04",
+        "condicao": "G3 — C3: Acesso indispensável não pactuado, manifestação necessária, primeira proposta enviada e prazo ainda aberto, sem resposta conclusiva",
+        "nome": "Acesso indispensável não…"
+      },
+      "P02-SF-036": {
+        "origem": "P02-X-D04",
+        "destino": "P02-D03",
+        "condicao": "G4 — C4: Acesso pactuado, resposta disponível ou prazo original vencido; avaliar inclusive silêncio",
+        "nome": "Acesso pactuado, resposta…"
+      },
+      "P02-SF-039": {
+        "origem": "P02-E04-R",
+        "destino": "P02-X-RD",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-045": {
+        "origem": "P02-X-RD",
+        "destino": "P02-A08",
+        "condicao": "G1 — C1: OS existente",
+        "nome": "OS existente"
+      },
+      "P02-SF-046": {
+        "origem": "P02-X-RD",
+        "destino": "P02-A07",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-047": {
+        "origem": "P02-X-OC",
+        "destino": "P02-X-FIM",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-050": {
+        "origem": "P02-X-F-A07",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-051": {
+        "origem": "P02-X-F-A08",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-052": {
+        "origem": "P02-X-F-A09",
+        "destino": "P02-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-054": {
+        "origem": "P02-X-T-A01",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-055": {
+        "origem": "P02-X-T-A02",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-056": {
+        "origem": "P02-X-T-A04",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-061": {
+        "origem": "P02-X-R-A02",
+        "destino": "P02-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-062": {
+        "origem": "P02-X-R-A05",
+        "destino": "P02-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-063": {
+        "origem": "P02-X-R-A11",
+        "destino": "P02-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-064": {
+        "origem": "P02-E04-F",
+        "destino": "P02-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-065": {
+        "origem": "P02-E04-M",
+        "destino": "P02-A04",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-066": {
+        "origem": "P02-E04-T",
+        "destino": "P02-A04",
+        "condicao": null,
+        "nome": null
+      },
+      "P02-SF-067": {
+        "origem": "P02-A06",
+        "destino": "P02-D03",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P02-MF-001": {
+        "origem": "P02-A04",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-002": {
+        "origem": "P02-A07",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-003": {
+        "origem": "P02-A11",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-004": {
+        "origem": "P02-A05",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-005": {
+        "origem": "P02-A09",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-006": {
+        "origem": "P02-A01",
+        "destino": "P02-POOL-C",
+        "ref": null
+      },
+      "P02-MF-007": {
+        "origem": "P02-POOL-C",
+        "destino": "P02-E04-M",
+        "ref": null
+      },
+      "P02-MF-008": {
+        "origem": "P02-POOL-C",
+        "destino": "P02-E04-R",
+        "ref": null
+      },
+      "P02-MF-009": {
+        "origem": "P02-POOL-C",
+        "destino": "P02-POOL-I",
+        "ref": null
+      }
+    }
+  },
+  "P03": {
+    "modelo": "P03",
+    "arquivo": "processos/P03_Execucao_de_Ordens_de_Servico.bpmn",
+    "contagens": {
+      "nos": 47,
+      "sequencias": 78,
+      "mensagens": 2,
+      "inicios": 1,
+      "fins": 3,
+      "bordas": 7,
+      "associacoes_dados": 5,
+      "shapes": 54,
+      "edges": 85
+    },
+    "catalogo": {
+      "nos": 47,
+      "sequencias": 78,
+      "mensagens": 2
+    },
+    "tipos": {
+      "boundaryEvent": 7,
+      "endEvent": 3,
+      "eventBasedGateway": 2,
+      "exclusiveGateway": 12,
+      "intermediateCatchEvent": 8,
+      "serviceTask": 3,
+      "startEvent": 1,
+      "userTask": 11
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P03-E01": {
+        "nome": "OS liberada ou retomada",
+        "tipo": "startEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-A01": {
+        "nome": "Coordenar etapa",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D01": {
+        "nome": "Etapa liberada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-003"
+      },
+      "P03-A02": {
+        "nome": "Inspecionar e diagnosticar",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D02": {
+        "nome": "Acesso e segurança?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-009"
+      },
+      "P03-A04": {
+        "nome": "Interromper e orientar",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D03": {
+        "nome": "Faltam materiais?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-012"
+      },
+      "P03-A05": {
+        "nome": "Decidir aquisição",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D04": {
+        "nome": "Aquisição autorizada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-015"
+      },
+      "P03-A06": {
+        "nome": "Vincular aquisição",
+        "tipo": "serviceTask",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E02": {
+        "nome": "Aguardar materiais",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-A07": {
+        "nome": "Conferir materiais",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D05": {
+        "nome": "Precisa serviço externo?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-084"
+      },
+      "P03-A08": {
+        "nome": "Decidir escopo externo",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D06": {
+        "nome": "Contratação autorizada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-027"
+      },
+      "P03-A09": {
+        "nome": "Vincular contratação",
+        "tipo": "serviceTask",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E03": {
+        "nome": "Aguardar serviço externo",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-A13": {
+        "nome": "Conferir resultado externo",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D10": {
+        "nome": "Pode executar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-038"
+      },
+      "P03-A11": {
+        "nome": "Executar e registrar etapa",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D07": {
+        "nome": "Resultado operacional?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-041"
+      },
+      "P03-A12": {
+        "nome": "Apurar cancelamento",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-D09": {
+        "nome": "Cancelamento apurado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-046"
+      },
+      "P03-A14": {
+        "nome": "Consolidar relatório",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-A15": {
+        "nome": "Registrar suspensão",
+        "tipo": "serviceTask",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E04": {
+        "nome": "Resultado para validação",
+        "tipo": "endEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E05": {
+        "nome": "Fim pendente",
+        "tipo": "endEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-X-D06": {
+        "nome": "Situação da aquisição?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-051"
+      },
+      "P03-E02-C": {
+        "nome": "Resultado P04 disponível",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E02-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E02-T": {
+        "nome": "Prazo da dependência",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-X-D09": {
+        "nome": "Situação da contratação?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-061"
+      },
+      "P03-E03-C": {
+        "nome": "Resultado P05 disponível",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E03-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E03-T": {
+        "nome": "Prazo da dependência",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-X-D14": {
+        "nome": "Relatório encaminhável?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P03-SF-070"
+      },
+      "P03-X-OC": {
+        "nome": "Preservar evidência e sinalizar falha",
+        "tipo": "userTask",
+        "raia": [
+          "P03-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-X-FIM": {
+        "nome": "Fim sem registro confirmado",
+        "tipo": "endEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-X-F-A04": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-TE"
+        ],
+        "anexado": "P03-A04",
+        "padrao": null
+      },
+      "P03-X-F-A15": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": "P03-A15",
+        "padrao": null
+      },
+      "P03-X-T-A01": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": "P03-A01",
+        "padrao": null
+      },
+      "P03-X-T-A05": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": "P03-A05",
+        "padrao": null
+      },
+      "P03-X-T-A08": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": "P03-A08",
+        "padrao": null
+      },
+      "P03-X-T-A12": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": "P03-A12",
+        "padrao": null
+      },
+      "P03-X-T-A14": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P03-LANE-I-CO"
+        ],
+        "anexado": "P03-A14",
+        "padrao": null
+      },
+      "P03-E02-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P03-E03-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P03-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P03-SF-001": {
+        "origem": "P03-E01",
+        "destino": "P03-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-002": {
+        "origem": "P03-A01",
+        "destino": "P03-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-003": {
+        "origem": "P03-D01",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-004": {
+        "origem": "P03-D01",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint; OU 1 pedido de cancelamento/impedimento definitivo",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-005": {
+        "origem": "P03-D01",
+        "destino": "P03-A02",
+        "condicao": "G4 — C4: 3 etapa autorizada e responsável",
+        "nome": "etapa autorizada e responsável"
+      },
+      "P03-SF-006": {
+        "origem": "P03-A02",
+        "destino": "P03-D02",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-007": {
+        "origem": "P03-D02",
+        "destino": "P03-A15",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados)",
+        "nome": "Falha de registro"
+      },
+      "P03-SF-008": {
+        "origem": "P03-D02",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-009": {
+        "origem": "P03-D02",
+        "destino": "P03-A04",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-010": {
+        "origem": "P03-D02",
+        "destino": "P03-D03",
+        "condicao": "G4 — C4: Segura e acesso disponível",
+        "nome": "Segura e acesso disponível"
+      },
+      "P03-SF-011": {
+        "origem": "P03-A04",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-012": {
+        "origem": "P03-D03",
+        "destino": "P03-A05",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-013": {
+        "origem": "P03-D03",
+        "destino": "P03-D05",
+        "condicao": "G2 — C2: Suficiente ou não necessário",
+        "nome": "Suficiente ou não necessário"
+      },
+      "P03-SF-014": {
+        "origem": "P03-A05",
+        "destino": "P03-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-015": {
+        "origem": "P03-D04",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-016": {
+        "origem": "P03-D04",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-017": {
+        "origem": "P03-D04",
+        "destino": "P03-A06",
+        "condicao": "G3 — C3: Necessidade autorizada CO",
+        "nome": "Necessidade autorizada CO"
+      },
+      "P03-SF-018": {
+        "origem": "P03-A06",
+        "destino": "P03-X-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-019": {
+        "origem": "P03-E02",
+        "destino": "P03-E02-C",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-020": {
+        "origem": "P03-E02",
+        "destino": "P03-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-021": {
+        "origem": "P03-E02",
+        "destino": "P03-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-022": {
+        "origem": "P03-E02",
+        "destino": "P03-E02-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-024": {
+        "origem": "P03-D05",
+        "destino": "P03-A08",
+        "condicao": "G4 — C4: Necessidade especializada não atendida, materiais prévios resolvidos",
+        "nome": "Necessidade especializada não…"
+      },
+      "P03-SF-025": {
+        "origem": "P03-D05",
+        "destino": "P03-D10",
+        "condicao": "G5 — C5: Não necessita escopo externo adicional",
+        "nome": "Não necessita escopo externo…"
+      },
+      "P03-SF-026": {
+        "origem": "P03-A08",
+        "destino": "P03-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-027": {
+        "origem": "P03-D06",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-028": {
+        "origem": "P03-D06",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-029": {
+        "origem": "P03-D06",
+        "destino": "P03-A09",
+        "condicao": "G3 — C3: Escopo autorizado CO, condições materiais da etapa satisfeitas",
+        "nome": "Escopo autorizado CO,…"
+      },
+      "P03-SF-030": {
+        "origem": "P03-A09",
+        "destino": "P03-X-D09",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-031": {
+        "origem": "P03-E03",
+        "destino": "P03-E03-C",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-032": {
+        "origem": "P03-E03",
+        "destino": "P03-E03-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-033": {
+        "origem": "P03-E03",
+        "destino": "P03-E03-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-034": {
+        "origem": "P03-E03",
+        "destino": "P03-E03-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-036": {
+        "origem": "P03-D10",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: Cancelamento/retirada",
+        "nome": "Cancelamento/retirada"
+      },
+      "P03-SF-037": {
+        "origem": "P03-D10",
+        "destino": "P03-A04",
+        "condicao": "G4 — C4: Risco ou acesso inseguro",
+        "nome": "Risco ou acesso inseguro"
+      },
+      "P03-SF-038": {
+        "origem": "P03-D10",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-039": {
+        "origem": "P03-D10",
+        "destino": "P03-A11",
+        "condicao": "G6 — C6: 4 liberação CO vigente, contrato, recursos (inclusive especialização necessária já atendida), acesso, segurança, sem compromisso/cancelamento",
+        "nome": "liberação CO vigente,…"
+      },
+      "P03-SF-040": {
+        "origem": "P03-A11",
+        "destino": "P03-D07",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-041": {
+        "origem": "P03-D07",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-042": {
+        "origem": "P03-D07",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint; OU 1 cancelamento",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-043": {
+        "origem": "P03-D07",
+        "destino": "P03-A04",
+        "condicao": "G3 — C3: 2 insegurança",
+        "nome": "insegurança"
+      },
+      "P03-SF-044": {
+        "origem": "P03-D07",
+        "destino": "P03-A14",
+        "condicao": "G5 — C5: 4 trabalho terminado ou tentativa inconclusiva avaliável",
+        "nome": "trabalho terminado ou…"
+      },
+      "P03-SF-045": {
+        "origem": "P03-A12",
+        "destino": "P03-D09",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-046": {
+        "origem": "P03-D09",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-047": {
+        "origem": "P03-D09",
+        "destino": "P03-A14",
+        "condicao": "G2 — C2: Demais, finalidade cancelamento",
+        "nome": "Demais, finalidade…"
+      },
+      "P03-SF-048": {
+        "origem": "P03-A14",
+        "destino": "P03-X-D14",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-049": {
+        "origem": "P03-A15",
+        "destino": "P03-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-050": {
+        "origem": "P03-X-D06",
+        "destino": "P03-A12",
+        "condicao": "G1 — C1: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-051": {
+        "origem": "P03-X-D06",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-052": {
+        "origem": "P03-X-D06",
+        "destino": "P03-A07",
+        "condicao": "G3 — C3: Resultado terminal disponível e correlacionado",
+        "nome": "Resultado terminal disponível…"
+      },
+      "P03-SF-053": {
+        "origem": "P03-X-D06",
+        "destino": "P03-E02",
+        "condicao": "G4 — C4: Tentativa nova ou ativa; nova inicia P04 por registro",
+        "nome": "Tentativa nova ou ativa; nova…"
+      },
+      "P03-SF-054": {
+        "origem": "P03-E02-C",
+        "destino": "P03-A07",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-055": {
+        "origem": "P03-E02-R",
+        "destino": "P03-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-056": {
+        "origem": "P03-E02-T",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-060": {
+        "origem": "P03-X-D09",
+        "destino": "P03-A12",
+        "condicao": "G1 — C1: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-061": {
+        "origem": "P03-X-D09",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-062": {
+        "origem": "P03-X-D09",
+        "destino": "P03-A13",
+        "condicao": "G3 — C3: Resultado terminal disponível e correlacionado",
+        "nome": "Resultado terminal disponível…"
+      },
+      "P03-SF-063": {
+        "origem": "P03-X-D09",
+        "destino": "P03-E03",
+        "condicao": "G4 — C4: Tentativa nova ou ativa; nova inicia P05 por registro",
+        "nome": "Tentativa nova ou ativa; nova…"
+      },
+      "P03-SF-064": {
+        "origem": "P03-E03-C",
+        "destino": "P03-A13",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-065": {
+        "origem": "P03-E03-R",
+        "destino": "P03-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-066": {
+        "origem": "P03-E03-T",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-070": {
+        "origem": "P03-X-D14",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-071": {
+        "origem": "P03-X-D14",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: 0 Retirada expressa registrada no checkpoint",
+        "nome": "Retirada expressa registrada…"
+      },
+      "P03-SF-072": {
+        "origem": "P03-X-D14",
+        "destino": "P03-E04",
+        "condicao": "G3 — C3: Registro íntegro, sem execução/dependência impeditiva; estado Aguardando validação técnica gravado",
+        "nome": "Registro íntegro, sem…"
+      },
+      "P03-SF-073": {
+        "origem": "P03-X-OC",
+        "destino": "P03-X-FIM",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-074": {
+        "origem": "P03-X-F-A04",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-075": {
+        "origem": "P03-X-F-A15",
+        "destino": "P03-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-076": {
+        "origem": "P03-X-T-A01",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-077": {
+        "origem": "P03-X-T-A05",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-078": {
+        "origem": "P03-X-T-A08",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-079": {
+        "origem": "P03-X-T-A12",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-080": {
+        "origem": "P03-X-T-A14",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-081": {
+        "origem": "P03-E02-F",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-082": {
+        "origem": "P03-E03-F",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-083": {
+        "origem": "P03-A07",
+        "destino": "P03-D05",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-084": {
+        "origem": "P03-D05",
+        "destino": "P03-A15",
+        "condicao": null,
+        "nome": null
+      },
+      "P03-SF-085": {
+        "origem": "P03-D05",
+        "destino": "P03-A12",
+        "condicao": "G2 — C2: Retirada registrada no checkpoint",
+        "nome": "Retirada registrada no…"
+      },
+      "P03-SF-086": {
+        "origem": "P03-A13",
+        "destino": "P03-D10",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P03-MF-001": {
+        "origem": "P03-A04",
+        "destino": "P03-POOL-C",
+        "ref": null
+      },
+      "P03-MF-002": {
+        "origem": "P03-POOL-C",
+        "destino": "P03-POOL-I",
+        "ref": null
+      }
+    }
+  },
+  "P04": {
+    "modelo": "P04",
+    "arquivo": "processos/P04_Aquisicao_de_Materiais.bpmn",
+    "contagens": {
+      "nos": 55,
+      "sequencias": 84,
+      "mensagens": 13,
+      "inicios": 1,
+      "fins": 2,
+      "bordas": 10,
+      "associacoes_dados": 4,
+      "shapes": 63,
+      "edges": 101
+    },
+    "catalogo": {
+      "nos": 55,
+      "sequencias": 84,
+      "mensagens": 13
+    },
+    "tipos": {
+      "boundaryEvent": 10,
+      "endEvent": 2,
+      "eventBasedGateway": 5,
+      "exclusiveGateway": 9,
+      "intermediateCatchEvent": 15,
+      "startEvent": 1,
+      "userTask": 13
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P04-E01": {
+        "nome": "Necessidade autorizada",
+        "tipo": "startEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A01": {
+        "nome": "Conferir necessidade",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-D01": {
+        "nome": "Necessidade válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-004"
+      },
+      "P04-A02": {
+        "nome": "Consultar parceiros",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E02": {
+        "nome": "Aguardar cotações",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A03": {
+        "nome": "Selecionar proposta",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-D02": {
+        "nome": "Qual a cobertura?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-013"
+      },
+      "P04-A04": {
+        "nome": "Solicitar autorização extra",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E03": {
+        "nome": "Aguardar autorização",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-D03": {
+        "nome": "Autorização válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-022"
+      },
+      "P04-D04": {
+        "nome": "Pode formalizar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-024"
+      },
+      "P04-A06": {
+        "nome": "Formalizar pedido",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E04": {
+        "nome": "Aguardar confirmação",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E05": {
+        "nome": "Aguardar entrega",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A08": {
+        "nome": "Conferir materiais recebidos",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-D06": {
+        "nome": "Recebimento adequado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-037"
+      },
+      "P04-A09": {
+        "nome": "Solicitar complemento",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A10": {
+        "nome": "Apurar compromisso",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E07": {
+        "nome": "Aguardar disposição",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A11": {
+        "nome": "Publicar atendimento integral",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-A12": {
+        "nome": "Publicar impedimento",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E06": {
+        "nome": "Resultado da dependência",
+        "tipo": "endEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-AV01": {
+        "nome": "Verificar autorização da necessidade",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-D-COT": {
+        "nome": "Todos responderam ou venceu?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-048"
+      },
+      "P04-E02-M": {
+        "nome": "Resposta de cotação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E02-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E02-T": {
+        "nome": "Prazo de cotação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-AV03": {
+        "nome": "Avaliar autorização do cliente",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E03-M": {
+        "nome": "Manifestação registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E03-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E03-T": {
+        "nome": "Prazo de autorização",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-D06": {
+        "nome": "Envio formalizado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-060"
+      },
+      "P04-X-D04": {
+        "nome": "Compromisso confirmado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-063"
+      },
+      "P04-E04-M": {
+        "nome": "Confirmação ou recusa",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E04-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E04-T": {
+        "nome": "Prazo de confirmação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E05-M": {
+        "nome": "Entrega ou impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E05-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E05-T": {
+        "nome": "Data de entrega vencida",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E07-M": {
+        "nome": "Disposição registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-E07-T": {
+        "nome": "Prazo de apuração",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-GC": {
+        "nome": "Há compromisso existente ou incerto?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P04-SF-072"
+      },
+      "P04-X-OC": {
+        "nome": "Preservar evidência e sinalizar falha",
+        "tipo": "userTask",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-FIM": {
+        "nome": "Fim sem registro confirmado",
+        "tipo": "endEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P04-X-F-A10": {
+        "nome": "Falha na apuração",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A10",
+        "padrao": null
+      },
+      "P04-X-F-A12": {
+        "nome": "Falha no registro final",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A12",
+        "padrao": null
+      },
+      "P04-X-T-X-AV01": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": "P04-X-AV01",
+        "padrao": null
+      },
+      "P04-X-T-A03": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": "P04-A03",
+        "padrao": null
+      },
+      "P04-X-T-X-AV03": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-CO"
+        ],
+        "anexado": "P04-X-AV03",
+        "padrao": null
+      },
+      "P04-X-R-A01": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-TE"
+        ],
+        "anexado": "P04-A01",
+        "padrao": null
+      },
+      "P04-X-R-A02": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A02",
+        "padrao": null
+      },
+      "P04-X-R-A04": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A04",
+        "padrao": null
+      },
+      "P04-X-R-A09": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A09",
+        "padrao": null
+      },
+      "P04-X-R-A11": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P04-LANE-I-AD"
+        ],
+        "anexado": "P04-A11",
+        "padrao": null
+      },
+      "P04-E07-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P04-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P04-SF-001": {
+        "origem": "P04-E01",
+        "destino": "P04-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-002": {
+        "origem": "P04-A01",
+        "destino": "P04-X-AV01",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-003": {
+        "origem": "P04-D01",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-004": {
+        "origem": "P04-D01",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-005": {
+        "origem": "P04-D01",
+        "destino": "P04-A11",
+        "condicao": "G4 — C4: 3 material integral disponível e conferido; sem compra",
+        "nome": "material integral disponível…"
+      },
+      "P04-SF-006": {
+        "origem": "P04-D01",
+        "destino": "P04-A02",
+        "condicao": "G5 — C5: 4 demais, necessidade válida de compra",
+        "nome": "demais, necessidade válida de…"
+      },
+      "P04-SF-007": {
+        "origem": "P04-A02",
+        "destino": "P04-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-008": {
+        "origem": "P04-E02",
+        "destino": "P04-E02-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-009": {
+        "origem": "P04-E02",
+        "destino": "P04-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-010": {
+        "origem": "P04-E02",
+        "destino": "P04-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-011": {
+        "origem": "P04-A03",
+        "destino": "P04-D02",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-012": {
+        "origem": "P04-D02",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-013": {
+        "origem": "P04-D02",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-014": {
+        "origem": "P04-D02",
+        "destino": "P04-D04",
+        "condicao": "G3 — C3: 2 opção integralmente coberta",
+        "nome": "opção integralmente coberta"
+      },
+      "P04-SF-015": {
+        "origem": "P04-D02",
+        "destino": "P04-A04",
+        "condicao": "G4 — C4: 3 extra ou cobertura incerta",
+        "nome": "extra ou cobertura incerta"
+      },
+      "P04-SF-016": {
+        "origem": "P04-A04",
+        "destino": "P04-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-017": {
+        "origem": "P04-E03",
+        "destino": "P04-E03-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-018": {
+        "origem": "P04-E03",
+        "destino": "P04-E03-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-019": {
+        "origem": "P04-E03",
+        "destino": "P04-E03-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-020": {
+        "origem": "P04-D03",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-021": {
+        "origem": "P04-D03",
+        "destino": "P04-D04",
+        "condicao": "G2 — C2: Autorização expressa válida e suficiente",
+        "nome": "Autorização expressa válida e…"
+      },
+      "P04-SF-022": {
+        "origem": "P04-D03",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-023": {
+        "origem": "P04-D04",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 1 retirada ou compromisso equivalente existente/incerto: apurar se necessário",
+        "nome": "retirada ou compromisso…"
+      },
+      "P04-SF-024": {
+        "origem": "P04-D04",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-025": {
+        "origem": "P04-D04",
+        "destino": "P04-A06",
+        "condicao": "G3 — C3: 3 contrato, autorização operacional, cobertura ou extra autorizado, proposta vigente, sem retirada/compromisso equivalente",
+        "nome": "contrato, autorização…"
+      },
+      "P04-SF-026": {
+        "origem": "P04-A06",
+        "destino": "P04-X-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-027": {
+        "origem": "P04-E04",
+        "destino": "P04-E04-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-028": {
+        "origem": "P04-E04",
+        "destino": "P04-E04-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-029": {
+        "origem": "P04-E04",
+        "destino": "P04-E04-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-030": {
+        "origem": "P04-E05",
+        "destino": "P04-E05-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-031": {
+        "origem": "P04-E05",
+        "destino": "P04-E05-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-032": {
+        "origem": "P04-E05",
+        "destino": "P04-E05-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-033": {
+        "origem": "P04-A08",
+        "destino": "P04-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-034": {
+        "origem": "P04-D06",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-035": {
+        "origem": "P04-D06",
+        "destino": "P04-A11",
+        "condicao": "G2 — C2: Integral e adequado",
+        "nome": "Integral e adequado"
+      },
+      "P04-SF-036": {
+        "origem": "P04-D06",
+        "destino": "P04-A09",
+        "condicao": "G3 — C3: Insuficiente, complemento acordado viável no prazo restante, ainda não solicitado",
+        "nome": "Insuficiente, complemento…"
+      },
+      "P04-SF-037": {
+        "origem": "P04-D06",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-038": {
+        "origem": "P04-A09",
+        "destino": "P04-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-039": {
+        "origem": "P04-A10",
+        "destino": "P04-E07",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-040": {
+        "origem": "P04-E07",
+        "destino": "P04-E07-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-041": {
+        "origem": "P04-E07",
+        "destino": "P04-E07-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-042": {
+        "origem": "P04-E07",
+        "destino": "P04-E07-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-043": {
+        "origem": "P04-A11",
+        "destino": "P04-E06",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-044": {
+        "origem": "P04-A12",
+        "destino": "P04-E06",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-045": {
+        "origem": "P04-X-AV01",
+        "destino": "P04-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-047": {
+        "origem": "P04-X-D-COT",
+        "destino": "P04-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-048": {
+        "origem": "P04-X-D-COT",
+        "destino": "P04-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-049": {
+        "origem": "P04-X-D-COT",
+        "destino": "P04-E02",
+        "condicao": "G3 — C3: Ainda há resposta pendente e prazo original aberto",
+        "nome": "Ainda há resposta pendente e…"
+      },
+      "P04-SF-051": {
+        "origem": "P04-E02-R",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-052": {
+        "origem": "P04-E02-T",
+        "destino": "P04-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-053": {
+        "origem": "P04-X-AV03",
+        "destino": "P04-D03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-054": {
+        "origem": "P04-E03-M",
+        "destino": "P04-X-AV03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-055": {
+        "origem": "P04-E03-R",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-056": {
+        "origem": "P04-E03-T",
+        "destino": "P04-X-AV03",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-057": {
+        "origem": "P04-X-D06",
+        "destino": "P04-D04",
+        "condicao": "G1 — C1: Mudança de condição impeditiva antes do envio, comprovadamente sem formalização; reavaliar D04 sem repetir envio",
+        "nome": "Mudança de condição…"
+      },
+      "P04-SF-058": {
+        "origem": "P04-X-D06",
+        "destino": "P04-X-GC",
+        "condicao": "G2 — C2: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P04-SF-059": {
+        "origem": "P04-X-D06",
+        "destino": "P04-E04",
+        "condicao": "G3 — C3: Envio confirmado e referência registrada",
+        "nome": "Envio confirmado e referência…"
+      },
+      "P04-SF-060": {
+        "origem": "P04-X-D06",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-061": {
+        "origem": "P04-X-D06",
+        "destino": "P04-A12",
+        "condicao": "G5 — C5: Falha comprovada sem compromisso; Não atendida",
+        "nome": "Falha comprovada sem…"
+      },
+      "P04-SF-062": {
+        "origem": "P04-X-D04",
+        "destino": "P04-E05",
+        "condicao": "G1 — C1: Confirmado com data acordada",
+        "nome": "Confirmado com data acordada"
+      },
+      "P04-SF-063": {
+        "origem": "P04-X-D04",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-064": {
+        "origem": "P04-E04-M",
+        "destino": "P04-X-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-065": {
+        "origem": "P04-E04-R",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-066": {
+        "origem": "P04-E04-T",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-067": {
+        "origem": "P04-E05-M",
+        "destino": "P04-A08",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-068": {
+        "origem": "P04-E05-R",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-069": {
+        "origem": "P04-E05-T",
+        "destino": "P04-A08",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-070": {
+        "origem": "P04-E07-M",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-071": {
+        "origem": "P04-E07-T",
+        "destino": "P04-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-072": {
+        "origem": "P04-X-GC",
+        "destino": "P04-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-073": {
+        "origem": "P04-X-GC",
+        "destino": "P04-A12",
+        "condicao": "G2 — C2: Comprovadamente sem compromisso; Cancelada só por retirada expressa, senão Não atendida",
+        "nome": "Comprovadamente sem…"
+      },
+      "P04-SF-074": {
+        "origem": "P04-X-OC",
+        "destino": "P04-X-FIM",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-080": {
+        "origem": "P04-X-F-A10",
+        "destino": "P04-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-081": {
+        "origem": "P04-X-F-A12",
+        "destino": "P04-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-082": {
+        "origem": "P04-X-T-X-AV01",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-083": {
+        "origem": "P04-X-T-A03",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-084": {
+        "origem": "P04-X-T-X-AV03",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-085": {
+        "origem": "P04-X-R-A01",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-086": {
+        "origem": "P04-X-R-A02",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-087": {
+        "origem": "P04-X-R-A04",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-088": {
+        "origem": "P04-X-R-A09",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-089": {
+        "origem": "P04-X-R-A11",
+        "destino": "P04-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-090": {
+        "origem": "P04-E07-F",
+        "destino": "P04-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P04-SF-091": {
+        "origem": "P04-E02-M",
+        "destino": "P04-X-D-COT",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P04-MF-001": {
+        "origem": "P04-A02",
+        "destino": "P04-POOL-FM",
+        "ref": null
+      },
+      "P04-MF-002": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-E02-M",
+        "ref": null
+      },
+      "P04-MF-003": {
+        "origem": "P04-A04",
+        "destino": "P04-POOL-C",
+        "ref": null
+      },
+      "P04-MF-004": {
+        "origem": "P04-POOL-C",
+        "destino": "P04-E03-M",
+        "ref": null
+      },
+      "P04-MF-005": {
+        "origem": "P04-A06",
+        "destino": "P04-POOL-FM",
+        "ref": null
+      },
+      "P04-MF-006": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-E04-M",
+        "ref": null
+      },
+      "P04-MF-007": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-E05-M",
+        "ref": null
+      },
+      "P04-MF-008": {
+        "origem": "P04-A09",
+        "destino": "P04-POOL-FM",
+        "ref": null
+      },
+      "P04-MF-009": {
+        "origem": "P04-A10",
+        "destino": "P04-POOL-FM",
+        "ref": null
+      },
+      "P04-MF-010": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-E07-M",
+        "ref": null
+      },
+      "P04-MF-011": {
+        "origem": "P04-POOL-C",
+        "destino": "P04-POOL-I",
+        "ref": null
+      },
+      "P04-MF-012": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-POOL-I",
+        "ref": null
+      },
+      "P04-MF-013": {
+        "origem": "P04-POOL-FM",
+        "destino": "P04-POOL-I",
+        "ref": null
+      }
+    }
+  },
+  "P05": {
+    "modelo": "P05",
+    "arquivo": "processos/P05_Contratacao_de_Servicos.bpmn",
+    "contagens": {
+      "nos": 68,
+      "sequencias": 103,
+      "mensagens": 15,
+      "inicios": 2,
+      "fins": 3,
+      "bordas": 11,
+      "associacoes_dados": 5,
+      "shapes": 77,
+      "edges": 123
+    },
+    "catalogo": {
+      "nos": 68,
+      "sequencias": 103,
+      "mensagens": 15
+    },
+    "tipos": {
+      "boundaryEvent": 11,
+      "endEvent": 3,
+      "eventBasedGateway": 6,
+      "exclusiveGateway": 12,
+      "intermediateCatchEvent": 18,
+      "manualTask": 2,
+      "startEvent": 2,
+      "userTask": 14
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P05-E01": {
+        "nome": "Necessidade autorizada",
+        "tipo": "startEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A01": {
+        "nome": "Conferir necessidade",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-D01": {
+        "nome": "Necessidade válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-004"
+      },
+      "P05-A02": {
+        "nome": "Consultar parceiros",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E02": {
+        "nome": "Aguardar cotações",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A03": {
+        "nome": "Selecionar proposta",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-D02": {
+        "nome": "Qual a cobertura?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-012"
+      },
+      "P05-A04": {
+        "nome": "Solicitar autorização extra",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E03": {
+        "nome": "Aguardar autorização",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-D03": {
+        "nome": "Autorização válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-021"
+      },
+      "P05-D04": {
+        "nome": "Pode formalizar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-023"
+      },
+      "P05-A06": {
+        "nome": "Formalizar contratação condicionada",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E04": {
+        "nome": "Aguardar confirmação",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A07": {
+        "nome": "Definir agenda e liberação",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-D05": {
+        "nome": "Pode liberar execução?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-032"
+      },
+      "P05-A15": {
+        "nome": "Comunicar liberação expressa",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E05": {
+        "nome": "Aguardar resultado externo",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A09": {
+        "nome": "Conferir relatório externo",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-D06": {
+        "nome": "Escopo entregue?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-TE"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-042"
+      },
+      "P05-A13": {
+        "nome": "Solicitar complemento",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E08": {
+        "nome": "Aguardar complemento",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A10": {
+        "nome": "Apurar compromisso",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E07": {
+        "nome": "Aguardar disposição",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A11": {
+        "nome": "Publicar atendimento integral",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A12": {
+        "nome": "Publicar impedimento",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E06": {
+        "nome": "Resultado da dependência",
+        "tipo": "endEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-D-COT": {
+        "nome": "Todos responderam ou venceu?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-055"
+      },
+      "P05-E02-M": {
+        "nome": "Resposta de cotação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E02-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E02-T": {
+        "nome": "Prazo de cotação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-AV03": {
+        "nome": "Avaliar autorização do cliente",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E03-M": {
+        "nome": "Manifestação registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E03-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E03-T": {
+        "nome": "Prazo de autorização",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-D06": {
+        "nome": "Envio formalizado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-067"
+      },
+      "P05-X-D04": {
+        "nome": "Compromisso confirmado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-070"
+      },
+      "P05-E04-M": {
+        "nome": "Confirmação ou recusa",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E04-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E04-T": {
+        "nome": "Prazo de confirmação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-D15": {
+        "nome": "Liberação enviada?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-077"
+      },
+      "P05-E05-M": {
+        "nome": "Relatório ou impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E05-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E05-T": {
+        "nome": "Data de execução vencida",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-D08": {
+        "nome": "Complemento confirmado?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-082"
+      },
+      "P05-E08-M": {
+        "nome": "Resposta ao complemento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E08-R": {
+        "nome": "Retirada ou falha/impedimento",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E08-T": {
+        "nome": "Prazo restante vencido",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E07-M": {
+        "nome": "Disposição registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-E07-T": {
+        "nome": "Prazo de apuração",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-GC": {
+        "nome": "Há compromisso existente ou incerto?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P05-SF-093"
+      },
+      "P05-X-OC": {
+        "nome": "Preservar evidência e sinalizar falha",
+        "tipo": "userTask",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-FIM": {
+        "nome": "Fim sem registro confirmado",
+        "tipo": "endEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-F-A10": {
+        "nome": "Falha na apuração",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A10",
+        "padrao": null
+      },
+      "P05-X-F-A12": {
+        "nome": "Falha no registro final",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A12",
+        "padrao": null
+      },
+      "P05-X-T-A01": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": "P05-A01",
+        "padrao": null
+      },
+      "P05-X-T-A03": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": "P05-A03",
+        "padrao": null
+      },
+      "P05-X-T-X-AV03": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": "P05-X-AV03",
+        "padrao": null
+      },
+      "P05-X-T-A07": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-CO"
+        ],
+        "anexado": "P05-A07",
+        "padrao": null
+      },
+      "P05-X-R-A02": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A02",
+        "padrao": null
+      },
+      "P05-X-R-A04": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A04",
+        "padrao": null
+      },
+      "P05-X-R-A13": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A13",
+        "padrao": null
+      },
+      "P05-X-R-A11": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-I-AD"
+        ],
+        "anexado": "P05-A11",
+        "padrao": null
+      },
+      "P05-E07-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P05-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-A08": {
+        "nome": "Executar serviço especializado",
+        "tipo": "manualTask",
+        "raia": [
+          "P05-LANE-PE-PE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-PE-I": {
+        "nome": "Liberação expressa recebida",
+        "tipo": "startEvent",
+        "raia": [
+          "P05-LANE-PE-PE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-PE-M": {
+        "nome": "Comunicar resultado e encerrar",
+        "tipo": "endEvent",
+        "raia": [
+          "P05-LANE-PE-PE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-PE-S": {
+        "nome": "Interromper com segurança",
+        "tipo": "manualTask",
+        "raia": [
+          "P05-LANE-PE-PE"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P05-X-PE-BC": {
+        "nome": "Interrupção necessária",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P05-LANE-PE-PE"
+        ],
+        "anexado": "P05-A08",
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P05-SF-001": {
+        "origem": "P05-E01",
+        "destino": "P05-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-002": {
+        "origem": "P05-A01",
+        "destino": "P05-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-003": {
+        "origem": "P05-D01",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-004": {
+        "origem": "P05-D01",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-005": {
+        "origem": "P05-D01",
+        "destino": "P05-A02",
+        "condicao": "G4 — C4: 3 necessidade válida, insuficiência interna e dependências materiais resolvidas",
+        "nome": "necessidade válida,…"
+      },
+      "P05-SF-006": {
+        "origem": "P05-A02",
+        "destino": "P05-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-007": {
+        "origem": "P05-E02",
+        "destino": "P05-E02-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-008": {
+        "origem": "P05-E02",
+        "destino": "P05-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-009": {
+        "origem": "P05-E02",
+        "destino": "P05-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-010": {
+        "origem": "P05-A03",
+        "destino": "P05-D02",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-011": {
+        "origem": "P05-D02",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-012": {
+        "origem": "P05-D02",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-013": {
+        "origem": "P05-D02",
+        "destino": "P05-D04",
+        "condicao": "G3 — C3: 2 opção integralmente coberta",
+        "nome": "opção integralmente coberta"
+      },
+      "P05-SF-014": {
+        "origem": "P05-D02",
+        "destino": "P05-A04",
+        "condicao": "G4 — C4: 3 extra ou cobertura incerta",
+        "nome": "extra ou cobertura incerta"
+      },
+      "P05-SF-015": {
+        "origem": "P05-A04",
+        "destino": "P05-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-016": {
+        "origem": "P05-E03",
+        "destino": "P05-E03-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-017": {
+        "origem": "P05-E03",
+        "destino": "P05-E03-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-018": {
+        "origem": "P05-E03",
+        "destino": "P05-E03-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-019": {
+        "origem": "P05-D03",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-020": {
+        "origem": "P05-D03",
+        "destino": "P05-D04",
+        "condicao": "G2 — C2: Autorização expressa válida e suficiente",
+        "nome": "Autorização expressa válida e…"
+      },
+      "P05-SF-021": {
+        "origem": "P05-D03",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-022": {
+        "origem": "P05-D04",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 1 retirada ou compromisso equivalente existente/incerto: apurar se necessário",
+        "nome": "retirada ou compromisso…"
+      },
+      "P05-SF-023": {
+        "origem": "P05-D04",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-024": {
+        "origem": "P05-D04",
+        "destino": "P05-A06",
+        "condicao": "G3 — C3: 3 contrato, autorização operacional, cobertura ou extra autorizado, proposta vigente, sem retirada/compromisso equivalente",
+        "nome": "contrato, autorização…"
+      },
+      "P05-SF-025": {
+        "origem": "P05-A06",
+        "destino": "P05-X-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-026": {
+        "origem": "P05-E04",
+        "destino": "P05-E04-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-027": {
+        "origem": "P05-E04",
+        "destino": "P05-E04-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-028": {
+        "origem": "P05-E04",
+        "destino": "P05-E04-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-029": {
+        "origem": "P05-A07",
+        "destino": "P05-D05",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-030": {
+        "origem": "P05-D05",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-031": {
+        "origem": "P05-D05",
+        "destino": "P05-A15",
+        "condicao": "G2 — C2: Confirmação válida, segurança, acesso, materiais/recursos, autorizações vigentes e sem retirada",
+        "nome": "Confirmação válida,…"
+      },
+      "P05-SF-032": {
+        "origem": "P05-D05",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-033": {
+        "origem": "P05-A15",
+        "destino": "P05-X-D15",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-035": {
+        "origem": "P05-E05",
+        "destino": "P05-E05-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-036": {
+        "origem": "P05-E05",
+        "destino": "P05-E05-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-037": {
+        "origem": "P05-E05",
+        "destino": "P05-E05-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-038": {
+        "origem": "P05-A09",
+        "destino": "P05-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-039": {
+        "origem": "P05-D06",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-040": {
+        "origem": "P05-D06",
+        "destino": "P05-A11",
+        "condicao": "G2 — C2: Escopo integral e sem impedimento",
+        "nome": "Escopo integral e sem…"
+      },
+      "P05-SF-041": {
+        "origem": "P05-D06",
+        "destino": "P05-A13",
+        "condicao": "G3 — C3: Complemento seguro, único, dentro do escopo autorizado e prazo restante",
+        "nome": "Complemento seguro, único,…"
+      },
+      "P05-SF-042": {
+        "origem": "P05-D06",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-043": {
+        "origem": "P05-A13",
+        "destino": "P05-E08",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-044": {
+        "origem": "P05-E08",
+        "destino": "P05-E08-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-045": {
+        "origem": "P05-E08",
+        "destino": "P05-E08-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-046": {
+        "origem": "P05-E08",
+        "destino": "P05-E08-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-047": {
+        "origem": "P05-A10",
+        "destino": "P05-E07",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-048": {
+        "origem": "P05-E07",
+        "destino": "P05-E07-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-049": {
+        "origem": "P05-E07",
+        "destino": "P05-E07-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-050": {
+        "origem": "P05-E07",
+        "destino": "P05-E07-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-051": {
+        "origem": "P05-A11",
+        "destino": "P05-E06",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-052": {
+        "origem": "P05-A12",
+        "destino": "P05-E06",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-054": {
+        "origem": "P05-X-D-COT",
+        "destino": "P05-X-GC",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-055": {
+        "origem": "P05-X-D-COT",
+        "destino": "P05-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-056": {
+        "origem": "P05-X-D-COT",
+        "destino": "P05-E02",
+        "condicao": "G3 — C3: Ainda há resposta pendente e prazo original aberto",
+        "nome": "Ainda há resposta pendente e…"
+      },
+      "P05-SF-058": {
+        "origem": "P05-E02-R",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-059": {
+        "origem": "P05-E02-T",
+        "destino": "P05-A03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-060": {
+        "origem": "P05-X-AV03",
+        "destino": "P05-D03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-061": {
+        "origem": "P05-E03-M",
+        "destino": "P05-X-AV03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-062": {
+        "origem": "P05-E03-R",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-063": {
+        "origem": "P05-E03-T",
+        "destino": "P05-X-AV03",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-064": {
+        "origem": "P05-X-D06",
+        "destino": "P05-D04",
+        "condicao": "G1 — C1: Mudança de condição impeditiva antes do envio, comprovadamente sem formalização; reavaliar D04 sem repetir envio",
+        "nome": "Mudança de condição…"
+      },
+      "P05-SF-065": {
+        "origem": "P05-X-D06",
+        "destino": "P05-X-GC",
+        "condicao": "G2 — C2: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-066": {
+        "origem": "P05-X-D06",
+        "destino": "P05-E04",
+        "condicao": "G3 — C3: Envio confirmado e referência registrada",
+        "nome": "Envio confirmado e referência…"
+      },
+      "P05-SF-067": {
+        "origem": "P05-X-D06",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-068": {
+        "origem": "P05-X-D06",
+        "destino": "P05-A12",
+        "condicao": "G5 — C5: Falha comprovada sem compromisso; Não atendida",
+        "nome": "Falha comprovada sem…"
+      },
+      "P05-SF-069": {
+        "origem": "P05-X-D04",
+        "destino": "P05-A07",
+        "condicao": "G1 — C1: Confirmado com data acordada",
+        "nome": "Confirmado com data acordada"
+      },
+      "P05-SF-070": {
+        "origem": "P05-X-D04",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-071": {
+        "origem": "P05-E04-M",
+        "destino": "P05-X-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-072": {
+        "origem": "P05-E04-R",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-073": {
+        "origem": "P05-E04-T",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-074": {
+        "origem": "P05-X-D15",
+        "destino": "P05-D05",
+        "condicao": "G1 — C1: Condição de liberação mudou antes do envio de M17, comprovadamente sem envio",
+        "nome": "Condição de liberação mudou…"
+      },
+      "P05-SF-075": {
+        "origem": "P05-X-D15",
+        "destino": "P05-X-GC",
+        "condicao": "G2 — C2: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint OU Material novo impeditivo identificado no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P05-SF-076": {
+        "origem": "P05-X-D15",
+        "destino": "P05-E05",
+        "condicao": "G3 — C3: Envio confirmado de M17 com referência e versão",
+        "nome": "Envio confirmado de M17 com…"
+      },
+      "P05-SF-077": {
+        "origem": "P05-X-D15",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-078": {
+        "origem": "P05-E05-M",
+        "destino": "P05-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-079": {
+        "origem": "P05-E05-R",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-080": {
+        "origem": "P05-E05-T",
+        "destino": "P05-A09",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-081": {
+        "origem": "P05-X-D08",
+        "destino": "P05-A07",
+        "condicao": "G1 — C1: Confirmado e prazo restante",
+        "nome": "Confirmado e prazo restante"
+      },
+      "P05-SF-082": {
+        "origem": "P05-X-D08",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-083": {
+        "origem": "P05-E08-M",
+        "destino": "P05-X-D08",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-084": {
+        "origem": "P05-E08-R",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-085": {
+        "origem": "P05-E08-T",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-091": {
+        "origem": "P05-E07-M",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-092": {
+        "origem": "P05-E07-T",
+        "destino": "P05-A12",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-093": {
+        "origem": "P05-X-GC",
+        "destino": "P05-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-094": {
+        "origem": "P05-X-GC",
+        "destino": "P05-A12",
+        "condicao": "G2 — C2: Comprovadamente sem compromisso; Cancelada só por retirada expressa, senão Não atendida",
+        "nome": "Comprovadamente sem…"
+      },
+      "P05-SF-095": {
+        "origem": "P05-X-OC",
+        "destino": "P05-X-FIM",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-100": {
+        "origem": "P05-X-F-A10",
+        "destino": "P05-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-101": {
+        "origem": "P05-X-F-A12",
+        "destino": "P05-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-102": {
+        "origem": "P05-X-T-A01",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-103": {
+        "origem": "P05-X-T-A03",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-104": {
+        "origem": "P05-X-T-X-AV03",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-105": {
+        "origem": "P05-X-T-A07",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-106": {
+        "origem": "P05-X-R-A02",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-107": {
+        "origem": "P05-X-R-A04",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-108": {
+        "origem": "P05-X-R-A13",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-109": {
+        "origem": "P05-X-R-A11",
+        "destino": "P05-X-GC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-110": {
+        "origem": "P05-E07-F",
+        "destino": "P05-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-111": {
+        "origem": "P05-E02-M",
+        "destino": "P05-X-D-COT",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-034": {
+        "origem": "P05-A08",
+        "destino": "P05-X-PE-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-086": {
+        "origem": "P05-X-PE-I",
+        "destino": "P05-A08",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-088": {
+        "origem": "P05-X-PE-S",
+        "destino": "P05-X-PE-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P05-SF-090": {
+        "origem": "P05-X-PE-BC",
+        "destino": "P05-X-PE-S",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P05-MF-001": {
+        "origem": "P05-A15",
+        "destino": "P05-X-PE-I",
+        "ref": null
+      },
+      "P05-MF-002": {
+        "origem": "P05-X-PE-M",
+        "destino": "P05-E05-M",
+        "ref": null
+      },
+      "P05-MF-003": {
+        "origem": "P05-A02",
+        "destino": "P05-POOL-PE",
+        "ref": null
+      },
+      "P05-MF-004": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-E02-M",
+        "ref": null
+      },
+      "P05-MF-005": {
+        "origem": "P05-A04",
+        "destino": "P05-POOL-C",
+        "ref": null
+      },
+      "P05-MF-006": {
+        "origem": "P05-POOL-C",
+        "destino": "P05-E03-M",
+        "ref": null
+      },
+      "P05-MF-007": {
+        "origem": "P05-A06",
+        "destino": "P05-POOL-PE",
+        "ref": null
+      },
+      "P05-MF-008": {
+        "origem": "P05-A13",
+        "destino": "P05-POOL-PE",
+        "ref": null
+      },
+      "P05-MF-009": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-E04-M",
+        "ref": null
+      },
+      "P05-MF-010": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-E08-M",
+        "ref": null
+      },
+      "P05-MF-011": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-E07-M",
+        "ref": null
+      },
+      "P05-MF-012": {
+        "origem": "P05-POOL-C",
+        "destino": "P05-POOL-I",
+        "ref": null
+      },
+      "P05-MF-013": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-POOL-I",
+        "ref": null
+      },
+      "P05-MF-014": {
+        "origem": "P05-POOL-PE",
+        "destino": "P05-POOL-I",
+        "ref": null
+      },
+      "P05-MF-015": {
+        "origem": "P05-A10",
+        "destino": "P05-POOL-PE",
+        "ref": null
+      }
+    }
+  },
+  "P06": {
+    "modelo": "P06",
+    "arquivo": "processos/P06_Validacao_e_Encerramento.bpmn",
+    "contagens": {
+      "nos": 43,
+      "sequencias": 56,
+      "mensagens": 7,
+      "inicios": 1,
+      "fins": 4,
+      "bordas": 14,
+      "associacoes_dados": 4,
+      "shapes": 49,
+      "edges": 67
+    },
+    "catalogo": {
+      "nos": 43,
+      "sequencias": 56,
+      "mensagens": 7
+    },
+    "tipos": {
+      "boundaryEvent": 14,
+      "endEvent": 4,
+      "eventBasedGateway": 1,
+      "exclusiveGateway": 6,
+      "intermediateCatchEvent": 4,
+      "serviceTask": 5,
+      "startEvent": 1,
+      "userTask": 8
+    },
+    "sem_caminho_inicio": [],
+    "sem_caminho_fim": [],
+    "erros": [],
+    "nos": {
+      "P06-E01": {
+        "nome": "Relatório ou retomada disponível",
+        "tipo": "startEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A01": {
+        "nome": "Identificar modalidade de análise",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-D01": {
+        "nome": "Qual análise realizar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P06-SF-005"
+      },
+      "P06-A02": {
+        "nome": "Emitir parecer técnico",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-D02": {
+        "nome": "Parecer favorável?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P06-SF-008"
+      },
+      "P06-D03": {
+        "nome": "Origem da OS?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A03": {
+        "nome": "Registrar retrabalho",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A04": {
+        "nome": "Solicitar confirmação",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E02": {
+        "nome": "Aguardar confirmação",
+        "tipo": "eventBasedGateway",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-D04": {
+        "nome": "Manifestação válida?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P06-SF-022"
+      },
+      "P06-D05": {
+        "nome": "Pode concluir?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": "P06-SF-024"
+      },
+      "P06-A07": {
+        "nome": "Efetivar conclusão",
+        "tipo": "serviceTask",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A06": {
+        "nome": "Registrar confirmação pendente",
+        "tipo": "serviceTask",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A08": {
+        "nome": "Validar estado residual",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-D06": {
+        "nome": "Pode cancelar?",
+        "tipo": "exclusiveGateway",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": "P06-SF-030"
+      },
+      "P06-A09": {
+        "nome": "Efetivar cancelamento",
+        "tipo": "serviceTask",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A10": {
+        "nome": "Registrar suspensão",
+        "tipo": "serviceTask",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-A11": {
+        "nome": "Disponibilizar desfecho",
+        "tipo": "serviceTask",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E03": {
+        "nome": "Desfecho efetivado",
+        "tipo": "endEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E04": {
+        "nome": "Fim com retorno",
+        "tipo": "endEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E05": {
+        "nome": "Fim pendente",
+        "tipo": "endEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-AV04": {
+        "nome": "Avaliar manifestação do cliente",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E02-M": {
+        "nome": "Confirmação ou discordância",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E02-R": {
+        "nome": "Retirada registrada",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-E02-T": {
+        "nome": "Prazo de confirmação",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-COM": {
+        "nome": "Comunicar proposta de cancelamento",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-OC": {
+        "nome": "Preservar evidência e sinalizar falha",
+        "tipo": "userTask",
+        "raia": [
+          "P06-LANE-I-AD"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-FIM": {
+        "nome": "Fim sem registro confirmado",
+        "tipo": "endEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-F-A08": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-A08",
+        "padrao": null
+      },
+      "P06-X-F-A09": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A09",
+        "padrao": null
+      },
+      "P06-X-F-A10": {
+        "nome": "Falha de registro",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A10",
+        "padrao": null
+      },
+      "P06-X-F-A11": {
+        "nome": "Falha após desfecho",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A11",
+        "padrao": null
+      },
+      "P06-X-T-A01": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-A01",
+        "padrao": null
+      },
+      "P06-X-T-A02": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-A02",
+        "padrao": null
+      },
+      "P06-X-T-A08": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-A08",
+        "padrao": null
+      },
+      "P06-X-T-X-AV04": {
+        "nome": "Decisão vencida",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-X-AV04",
+        "padrao": null
+      },
+      "P06-X-R-A04": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-AD"
+        ],
+        "anexado": "P06-A04",
+        "padrao": null
+      },
+      "P06-X-R-A07": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A07",
+        "padrao": null
+      },
+      "P06-X-R-A06": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A06",
+        "padrao": null
+      },
+      "P06-X-R-A03": {
+        "nome": "Ocorrência impeditiva",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-CO"
+        ],
+        "anexado": "P06-A03",
+        "padrao": null
+      },
+      "P06-E02-F": {
+        "nome": "Falha no registro do retorno",
+        "tipo": "intermediateCatchEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": null,
+        "padrao": null
+      },
+      "P06-X-G-A07": {
+        "nome": "Guarda alterada",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A07",
+        "padrao": null
+      },
+      "P06-X-G-A09": {
+        "nome": "Guarda alterada",
+        "tipo": "boundaryEvent",
+        "raia": [
+          "P06-LANE-I-SI"
+        ],
+        "anexado": "P06-A09",
+        "padrao": null
+      }
+    },
+    "fluxos": {
+      "P06-SF-001": {
+        "origem": "P06-E01",
+        "destino": "P06-A01",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-002": {
+        "origem": "P06-A01",
+        "destino": "P06-D01",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-003": {
+        "origem": "P06-D01",
+        "destino": "P06-A10",
+        "condicao": "G1 OU G3 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint; OU 1 pedido de cancelamento não apurado: P03 apura | C3: 3 necessidade de nova intervenção ou relatório não aproveitável na retomada: P03 trata",
+        "nome": "Falha de registro OU Retirada… / …"
+      },
+      "P06-SF-004": {
+        "origem": "P06-D01",
+        "destino": "P06-A08",
+        "condicao": "G2 — C2: 2 proposta apurada de cancelamento com relatório residual válido",
+        "nome": "proposta apurada de…"
+      },
+      "P06-SF-005": {
+        "origem": "P06-D01",
+        "destino": "P06-A02",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-006": {
+        "origem": "P06-D01",
+        "destino": "P06-X-AV04",
+        "condicao": "G5 — C5: 5 manifestação válida sobre parecer vigente, versão correspondente, sem nova intervenção",
+        "nome": "manifestação válida sobre…"
+      },
+      "P06-SF-007": {
+        "origem": "P06-A02",
+        "destino": "P06-D02",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-008": {
+        "origem": "P06-D02",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-009": {
+        "origem": "P06-D02",
+        "destino": "P06-A03",
+        "condicao": "G2 — C2: Reprovada ou inconclusiva",
+        "nome": "Reprovada ou inconclusiva"
+      },
+      "P06-SF-010": {
+        "origem": "P06-D02",
+        "destino": "P06-D03",
+        "condicao": "G3 — C3: Aprovada tecnicamente",
+        "nome": "Aprovada tecnicamente"
+      },
+      "P06-SF-011": {
+        "origem": "P06-D03",
+        "destino": "P06-D05",
+        "condicao": "G1 — C1: Origem preventiva exclusiva",
+        "nome": "Origem preventiva exclusiva"
+      },
+      "P06-SF-012": {
+        "origem": "P06-D03",
+        "destino": "P06-A04",
+        "condicao": "G2 — C2: Origem corretiva exclusiva",
+        "nome": "Origem corretiva exclusiva"
+      },
+      "P06-SF-013": {
+        "origem": "P06-A03",
+        "destino": "P06-E04",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-014": {
+        "origem": "P06-A04",
+        "destino": "P06-E02",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-015": {
+        "origem": "P06-E02",
+        "destino": "P06-E02-M",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-016": {
+        "origem": "P06-E02",
+        "destino": "P06-E02-R",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-017": {
+        "origem": "P06-E02",
+        "destino": "P06-E02-T",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-018": {
+        "origem": "P06-E02",
+        "destino": "P06-E02-F",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-019": {
+        "origem": "P06-D04",
+        "destino": "P06-A10",
+        "condicao": "G1 — C1: 0 Falha de registro (último estado confirmado e evidência preservados) OU Retirada expressa registrada no checkpoint",
+        "nome": "Falha de registro OU Retirada…"
+      },
+      "P06-SF-020": {
+        "origem": "P06-D04",
+        "destino": "P06-A03",
+        "condicao": "G2 — C2: Discordância válida",
+        "nome": "Discordância válida"
+      },
+      "P06-SF-021": {
+        "origem": "P06-D04",
+        "destino": "P06-D05",
+        "condicao": "G3 — C3: Confirmação expressa válida da versão vigente",
+        "nome": "Confirmação expressa válida…"
+      },
+      "P06-SF-022": {
+        "origem": "P06-D04",
+        "destino": "P06-A06",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-023": {
+        "origem": "P06-D05",
+        "destino": "P06-A03",
+        "condicao": "G1 — C1: 1 parecer inválido ou reprovação constatada na guarda final",
+        "nome": "parecer inválido ou…"
+      },
+      "P06-SF-024": {
+        "origem": "P06-D05",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-025": {
+        "origem": "P06-D05",
+        "destino": "P06-A06",
+        "condicao": "G3 — C3: 3 corretiva sem confirmação válida",
+        "nome": "corretiva sem confirmação…"
+      },
+      "P06-SF-026": {
+        "origem": "P06-D05",
+        "destino": "P06-A07",
+        "condicao": "G4 — C4: 4 parecer vigente, relatório íntegro, sem impedimento/cancelamento e, se corretiva, confirmação válida",
+        "nome": "parecer vigente, relatório…"
+      },
+      "P06-SF-027": {
+        "origem": "P06-A07",
+        "destino": "P06-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-028": {
+        "origem": "P06-A06",
+        "destino": "P06-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-029": {
+        "origem": "P06-A08",
+        "destino": "P06-X-COM",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-030": {
+        "origem": "P06-D06",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-031": {
+        "origem": "P06-D06",
+        "destino": "P06-A03",
+        "condicao": "G2 — C2: 1 residual inseguro ou tecnicamente inconclusivo",
+        "nome": "residual inseguro ou…"
+      },
+      "P06-SF-032": {
+        "origem": "P06-D06",
+        "destino": "P06-A09",
+        "condicao": "G4 — C4: 3 parecer residual válido, justificativa, medidas seguras, comunicação registrada, sem impedimento",
+        "nome": "parecer residual válido,…"
+      },
+      "P06-SF-033": {
+        "origem": "P06-A09",
+        "destino": "P06-A11",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-034": {
+        "origem": "P06-A10",
+        "destino": "P06-E05",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-035": {
+        "origem": "P06-A11",
+        "destino": "P06-E03",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-036": {
+        "origem": "P06-X-AV04",
+        "destino": "P06-D04",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-037": {
+        "origem": "P06-E02-M",
+        "destino": "P06-X-AV04",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-038": {
+        "origem": "P06-E02-R",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-039": {
+        "origem": "P06-E02-T",
+        "destino": "P06-X-AV04",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-040": {
+        "origem": "P06-X-COM",
+        "destino": "P06-D06",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-041": {
+        "origem": "P06-X-OC",
+        "destino": "P06-X-FIM",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-045": {
+        "origem": "P06-X-F-A08",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-046": {
+        "origem": "P06-X-F-A09",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-047": {
+        "origem": "P06-X-F-A10",
+        "destino": "P06-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-049": {
+        "origem": "P06-X-F-A11",
+        "destino": "P06-X-OC",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-050": {
+        "origem": "P06-X-T-A01",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-051": {
+        "origem": "P06-X-T-A02",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-052": {
+        "origem": "P06-X-T-A08",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-053": {
+        "origem": "P06-X-T-X-AV04",
+        "destino": "P06-A06",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-055": {
+        "origem": "P06-X-R-A04",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-056": {
+        "origem": "P06-X-R-A07",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-057": {
+        "origem": "P06-X-R-A06",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-058": {
+        "origem": "P06-X-R-A03",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-059": {
+        "origem": "P06-E02-F",
+        "destino": "P06-A10",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-060": {
+        "origem": "P06-X-G-A07",
+        "destino": "P06-D05",
+        "condicao": null,
+        "nome": null
+      },
+      "P06-SF-061": {
+        "origem": "P06-X-G-A09",
+        "destino": "P06-D06",
+        "condicao": null,
+        "nome": null
+      }
+    },
+    "mensagens": {
+      "P06-MF-001": {
+        "origem": "P06-A04",
+        "destino": "P06-POOL-C",
+        "ref": null
+      },
+      "P06-MF-002": {
+        "origem": "P06-A06",
+        "destino": "P06-POOL-C",
+        "ref": null
+      },
+      "P06-MF-003": {
+        "origem": "P06-X-COM",
+        "destino": "P06-POOL-C",
+        "ref": null
+      },
+      "P06-MF-004": {
+        "origem": "P06-A11",
+        "destino": "P06-POOL-C",
+        "ref": null
+      },
+      "P06-MF-005": {
+        "origem": "P06-POOL-C",
+        "destino": "P06-E02-M",
+        "ref": null
+      },
+      "P06-MF-006": {
+        "origem": "P06-POOL-C",
+        "destino": "P06-E02-R",
+        "ref": null
+      },
+      "P06-MF-007": {
+        "origem": "P06-POOL-C",
+        "destino": "P06-POOL-I",
+        "ref": null
+      }
+    }
+  },
+  "_traces_conferidos": {
+    "P01-V1": {
+      "caminho": [
+        "P01-E01",
+        "P01-A02",
+        "P01-A03",
+        "P01-D01",
+        "P01-A09",
+        "P01-A11",
+        "P01-E03"
+      ],
+      "faltas": []
+    },
+    "P01-V2": {
+      "caminho": [
+        "P01-E01",
+        "P01-A02",
+        "P01-A03",
+        "P01-D01",
+        "P01-A04",
+        "P01-E02",
+        "P01-E02-T",
+        "P01-A03",
+        "P01-D01",
+        "P01-A07",
+        "P01-A11",
+        "P01-E03"
+      ],
+      "faltas": []
+    },
+    "P02-V1": {
+      "caminho": [
+        "P02-E01",
+        "P02-A01",
+        "P02-D01",
+        "P02-A03",
+        "P02-X-D03",
+        "P02-A04",
+        "P02-X-D04",
+        "P02-D03",
+        "P02-A11",
+        "P02-E03"
+      ],
+      "faltas": []
+    },
+    "P02-V2": {
+      "caminho": [
+        "P02-E01",
+        "P02-A01",
+        "P02-D01",
+        "P02-A03",
+        "P02-X-D03",
+        "P02-A04",
+        "P02-X-D04",
+        "P02-D03",
+        "P02-A05",
+        "P02-E02"
+      ],
+      "faltas": []
+    },
+    "P03-V1": {
+      "caminho": [
+        "P03-E01",
+        "P03-A01",
+        "P03-D01",
+        "P03-A02",
+        "P03-D02",
+        "P03-D03",
+        "P03-D05",
+        "P03-D10",
+        "P03-A11",
+        "P03-D07",
+        "P03-A14",
+        "P03-X-D14",
+        "P03-E04"
+      ],
+      "faltas": []
+    },
+    "P03-V2": {
+      "caminho": [
+        "P03-E01",
+        "P03-A01",
+        "P03-D01",
+        "P03-A02",
+        "P03-D02",
+        "P03-A04",
+        "P03-A15",
+        "P03-E05"
+      ],
+      "faltas": []
+    },
+    "P04-V1": {
+      "caminho": [
+        "P04-E01",
+        "P04-A01",
+        "P04-X-AV01",
+        "P04-D01",
+        "P04-A02",
+        "P04-E02",
+        "P04-E02-M",
+        "P04-X-D-COT",
+        "P04-A03",
+        "P04-D02",
+        "P04-D04",
+        "P04-A06",
+        "P04-X-D06",
+        "P04-E04",
+        "P04-E04-M",
+        "P04-X-D04",
+        "P04-E05",
+        "P04-E05-M",
+        "P04-A08",
+        "P04-D06",
+        "P04-A11",
+        "P04-E06"
+      ],
+      "faltas": []
+    },
+    "P04-V2": {
+      "caminho": [
+        "P04-E01",
+        "P04-A01",
+        "P04-X-AV01",
+        "P04-D01",
+        "P04-A02",
+        "P04-E02",
+        "P04-E02-M",
+        "P04-X-D-COT",
+        "P04-A03",
+        "P04-D02",
+        "P04-A04",
+        "P04-E03",
+        "P04-E03-M",
+        "P04-X-AV03",
+        "P04-D03",
+        "P04-A12",
+        "P04-E06"
+      ],
+      "faltas": []
+    },
+    "P05-V1": {
+      "caminho": [
+        "P05-E01",
+        "P05-A01",
+        "P05-D01",
+        "P05-A02",
+        "P05-E02",
+        "P05-E02-M",
+        "P05-X-D-COT",
+        "P05-A03",
+        "P05-D02",
+        "P05-D04",
+        "P05-A06",
+        "P05-X-D06",
+        "P05-E04",
+        "P05-E04-M",
+        "P05-X-D04",
+        "P05-A07",
+        "P05-D05",
+        "P05-A15",
+        "P05-X-D15",
+        "P05-E05",
+        "P05-E05-M",
+        "P05-A09",
+        "P05-D06",
+        "P05-A11",
+        "P05-E06"
+      ],
+      "faltas": []
+    },
+    "P05-V2": {
+      "caminho": [
+        "P05-E01",
+        "P05-A01",
+        "P05-D01",
+        "P05-A02",
+        "P05-E02",
+        "P05-E02-M",
+        "P05-X-D-COT",
+        "P05-A03",
+        "P05-D02",
+        "P05-D04",
+        "P05-A06",
+        "P05-X-D06",
+        "P05-E04",
+        "P05-E04-M",
+        "P05-X-D04",
+        "P05-A07",
+        "P05-D05",
+        "P05-X-GC",
+        "P05-A10",
+        "P05-E07",
+        "P05-E07-M",
+        "P05-A12",
+        "P05-E06"
+      ],
+      "faltas": []
+    },
+    "P06-V1": {
+      "caminho": [
+        "P06-E01",
+        "P06-A01",
+        "P06-D01",
+        "P06-A02",
+        "P06-D02",
+        "P06-D03",
+        "P06-A04",
+        "P06-E02",
+        "P06-E02-M",
+        "P06-X-AV04",
+        "P06-D04",
+        "P06-D05",
+        "P06-A07",
+        "P06-A11",
+        "P06-E03"
+      ],
+      "faltas": []
+    },
+    "P06-V2": {
+      "caminho": [
+        "P06-E01",
+        "P06-A01",
+        "P06-D01",
+        "P06-A02",
+        "P06-D02",
+        "P06-D03",
+        "P06-A04",
+        "P06-E02",
+        "P06-E02-M",
+        "P06-X-AV04",
+        "P06-D04",
+        "P06-A03",
+        "P06-E04"
+      ],
+      "faltas": []
+    },
+    "COL01-V1-I": {
+      "caminho": [
+        "COL01-E01",
+        "COL01-A04",
+        "COL01-E02",
+        "COL01-E02-M",
+        "COL01-X-AV04",
+        "COL01-D04",
+        "COL01-D05",
+        "COL01-A07",
+        "COL01-A11",
+        "COL01-E03"
+      ],
+      "faltas": []
+    },
+    "COL01-V1-C": {
+      "caminho": [
+        "COL01-X-C-I",
+        "COL01-X-C-AV",
+        "COL01-X-C-D",
+        "COL01-X-C-M",
+        "COL01-X-C-F"
+      ],
+      "faltas": []
+    },
+    "COL01-V1-C-FIM": {
+      "caminho": [
+        "COL01-X-C-INF",
+        "COL01-X-C-VER",
+        "COL01-X-C-NF"
+      ],
+      "faltas": []
+    },
+    "COL01-V2-I": {
+      "caminho": [
+        "COL01-E01",
+        "COL01-A04",
+        "COL01-E02",
+        "COL01-E02-T",
+        "COL01-X-AV04",
+        "COL01-D04",
+        "COL01-A06",
+        "COL01-E05"
+      ],
+      "faltas": []
+    },
+    "COL01-V2-C": {
+      "caminho": [
+        "COL01-X-C-I",
+        "COL01-X-C-AV",
+        "COL01-X-C-BT",
+        "COL01-X-C-TF"
+      ],
+      "faltas": []
+    },
+    "COL01-V2-C-FIM": {
+      "caminho": [
+        "COL01-X-C-INN",
+        "COL01-X-C-VER",
+        "COL01-X-C-NF"
+      ],
+      "faltas": []
+    },
+    "P05-V1-PE": {
+      "caminho": [
+        "P05-X-PE-I",
+        "P05-A08",
+        "P05-X-PE-M"
+      ],
+      "faltas": []
+    }
+  }
+}
