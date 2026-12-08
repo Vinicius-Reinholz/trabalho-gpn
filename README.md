@@ -127,7 +127,12 @@ O protótipo navegável do SGMP implementa as telas **T01 a T15** em aplicação
 
 ## 7. Slides da apresentação
 
-> **Pendência registrada:** os slides definitivos da apresentação (PDF e versão editável, quando disponível) ainda não foram incorporados ao acervo. Assim que concluídos, serão disponibilizados na pasta `apresentacao/` na raiz do repositório e vinculados nesta seção.
+Os slides definitivos da apresentação (**20 slides**) estão disponíveis na pasta `apresentacao/`:
+
+- **Versão final para apresentação e leitura (PDF, 20 páginas):** [apresentacao/SGMP_Apresentacao_v2.pdf](apresentacao/SGMP_Apresentacao_v2.pdf)
+- **Fonte editável (PowerPoint `.pptx`):** [apresentacao/SGMP_Apresentacao_v2.pptx](apresentacao/SGMP_Apresentacao_v2.pptx)
+
+A apresentação cobre contextualização e proposta de valor, participantes internos e externos, visão integrada dos seis processos em torno da Ordem de Serviço (`P01`–`P06`), colaboração `COL01`, regras de negócio em destaque, validação por traces válidos e proibidos, demonstração guiada `S01` com capturas do protótipo (`T01`, `T04`, `T07`, `T08`, `T11`, `T12` e `T13`), limites e conclusão.
 
 ---
 
@@ -137,6 +142,9 @@ O protótipo navegável do SGMP implementa as telas **T01 a T15** em aplicação
 .
 ├── README.md                                  # Documentação principal e guia de navegação
 ├── relatorio.pdf                              # Relatório acadêmico final (77 páginas)
+├── apresentacao/
+│   ├── SGMP_Apresentacao_v2.pdf               # Slides definitivos da apresentação (20 slides, PDF)
+│   └── SGMP_Apresentacao_v2.pptx              # Versão editável dos slides (PowerPoint)
 ├── documentacao/
 │   ├── relatorio.docx                         # Fonte editável do relatório
 │   ├── processos-v2.md                        # Especificação técnica detalhada dos processos
@@ -165,8 +173,6 @@ O protótipo navegável do SGMP implementa as telas **T01 a T15** em aplicação
         └── capturas/                          # 28 capturas de tela das interfaces
 ```
 
-*(A pasta `apresentacao/` será adicionada na raiz assim que os slides definitivos em PDF forem entregues.)*
-
 ---
 
 ## 9. Ferramentas efetivamente utilizadas
@@ -176,5 +182,5 @@ O protótipo navegável do SGMP implementa as telas **T01 a T15** em aplicação
 | Modelagem BPMN 2.0 | Padrão BPMN 2.0 XML, edição/exportação via **bpmn-js (demo.bpmn.io)** e exportações em PNG e SVG |
 | Validação estrutural dos modelos | **Python 3** (verificação automatizada de XMLs BPMN 2.0 com saída em JSON) |
 | Prototipação interativa | **HTML5, CSS3 e JavaScript** (execução local em navegador **Google Chrome / Chromium**) |
-| Redação e diagramação | **Microsoft Word / LibreOffice** (`.docx` e exportação `.pdf`) e **Markdown** |
+| Redação, diagramação e slides | **Microsoft Word / PowerPoint / LibreOffice** (`.docx`, `.pptx` e exportações `.pdf`) e **Markdown** |
 | Controle de versão e publicação | **Git** e **GitHub** |
